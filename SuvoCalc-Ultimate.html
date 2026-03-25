@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5">
+<meta name="description" content="SuvoCalc — Free online calculator with 20+ tools: scientific calculator, BMI, EMI, GST, age, percentage, unit converter, currency converter and more.">
+<meta name="keywords" content="free online calculator,scientific calculator,BMI calculator,EMI calculator,GST calculator,percentage calculator,unit converter,currency converter,age calculator,discount calculator">
+<meta name="author" content="SuvoCalc">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#060b18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SuvoCalc">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SuvoCalc — 20+ Free Online Calculator Tools">
+<meta property="og:description" content="Scientific calculator, BMI, EMI, GST, age, percentage, currency & unit converter. 100% free, no login, works offline.">
+<meta property="og:url" content="https://suvocalc.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SuvoCalc — 20+ Free Online Calculators">
+<link rel="canonical" href="https://suvocalc.com">
+<title>SuvoCalc — 20+ Free Online Calculator Tools | Scientific, BMI, EMI, GST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+
+<!-- GOOGLE ADSENSE — Replace with your publisher ID -->
+<!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+<style>
+/* ══════════════════════════════════════════
+   DESIGN TOKENS
+══════════════════════════════════════════ */
+:root{
+  --bg:#060b18; --bg2:#0a1020; --bg3:#0e1628;
+  --g:rgba(255,255,255,0.042); --g2:rgba(255,255,255,0.075); --g3:rgba(255,255,255,0.018);
+  --b:rgba(255,255,255,0.07); --b2:rgba(255,255,255,0.13);
+  --p:#2563eb; --p2:#3b82f6; --p3:#60a5fa;
+  --pa:rgba(37,99,235,0.14); --pb:rgba(59,130,246,0.08);
+  --t:#06b6d4; --ta:rgba(6,182,212,0.12);
+  --gr:#10b981; --gra:rgba(16,185,129,0.12);
+  --re:#ef4444; --rea:rgba(239,68,68,0.12);
+  --am:#f59e0b; --ama:rgba(245,158,11,0.12);
+  --pu:#8b5cf6; --pua:rgba(139,92,246,0.12);
+  --pi:#ec4899; --pia:rgba(236,72,153,0.1);
+  --tx:#dde6f5; --tx2:#7a8aab; --tx3:#3d4a68;
+  --eq:linear-gradient(135deg,#2563eb 0%,#06b6d4 100%);
+  --nh:60px; --font:'Plus Jakarta Sans',sans-serif; --mono:'JetBrains Mono',monospace;
+  --rd:13px; --rd2:9px;
+  --sh:0 20px 55px rgba(0,0,0,0.6);
+  --glow:0 0 28px rgba(37,99,235,0.22);
+}
+.light{
+  --bg:#f0f4ff; --bg2:#e8eeff; --bg3:#e0e8ff;
+  --g:rgba(255,255,255,0.65); --g2:rgba(255,255,255,0.88); --g3:rgba(255,255,255,0.45);
+  --b:rgba(0,0,0,0.07); --b2:rgba(0,0,0,0.13);
+  --pa:rgba(37,99,235,0.1); --pb:rgba(59,130,246,0.05);
+  --ta:rgba(6,182,212,0.08); --gra:rgba(16,185,129,0.09); --rea:rgba(239,68,68,0.08); --ama:rgba(245,158,11,0.08); --pua:rgba(139,92,246,0.09);
+  --tx:#111827; --tx2:#374151; --tx3:#9ca3af;
+  --sh:0 20px 55px rgba(37,99,235,0.1); --glow:0 0 28px rgba(37,99,235,0.12);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--font);background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;transition:background .35s,color .35s;-webkit-font-smoothing:antialiased;}
+button{font-family:var(--font);cursor:pointer;}
+a{color:var(--p3);text-decoration:none;}
+a:hover{text-decoration:underline;}
+
+/* ══════ BG MESH ══════ */
+#mesh{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 38% at 10% 18%,rgba(37,99,235,.1) 0%,transparent 58%),
+    radial-gradient(ellipse 42% 32% at 88% 82%,rgba(6,182,212,.07) 0%,transparent 55%),
+    radial-gradient(ellipse 28% 22% at 52% 48%,rgba(37,99,235,.04) 0%,transparent 52%);}
+
+/* ══════ CUSTOM SCROLLBAR ══════ */
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--b2);border-radius:4px;}
+::-webkit-scrollbar-thumb:hover{background:var(--p2);}
+
+/* ══════ LOADER ══════ */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;transition:opacity .5s,visibility .5s;}
+#loader.out{opacity:0;visibility:hidden;}
+.ld-logo{font-size:34px;font-weight:900;letter-spacing:-1.5px;background:var(--eq);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.ld-track{width:160px;height:2px;background:var(--g2);border-radius:4px;overflow:hidden;}
+.ld-bar{height:100%;width:0;background:var(--eq);border-radius:4px;animation:ldf 1.4s ease forwards;}
+@keyframes ldf{0%{width:0}55%{width:70%}100%{width:100%}}
+.ld-t{font-size:11px;color:var(--tx3);font-weight:600;letter-spacing:.5px;}
+
+/* ══════ NAVBAR ══════ */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;height:var(--nh);
+  background:rgba(6,11,24,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--b);display:flex;align-items:center;padding:0 18px;gap:10px;
+  transition:background .35s;}
+.light #nav{background:rgba(240,244,255,.9);}
+.nav-logo{font-size:19px;font-weight:900;letter-spacing:-1px;background:var(--eq);-webkit-background-clip:text;-webkit-text-fill-color:transparent;cursor:pointer;white-space:nowrap;flex-shrink:0;display:flex;align-items:center;gap:8px;}
+.nav-logo .badge{font-size:9px;background:var(--gra);color:var(--gr);padding:2px 6px;border-radius:20px;font-weight:800;-webkit-text-fill-color:var(--gr);letter-spacing:.5px;}
+.nav-links{display:flex;gap:1px;margin-left:auto;}
+.nl{padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:700;color:var(--tx2);border:none;background:none;transition:all .18s;display:flex;align-items:center;gap:5px;}
+.nl:hover,.nl.on{color:var(--p3);background:var(--pa);}
+.nl i{font-size:11px;}
+.nav-r{display:flex;gap:5px;margin-left:8px;flex-shrink:0;}
+.nib{width:33px;height:33px;border-radius:9px;background:var(--g);border:1px solid var(--b);color:var(--tx2);font-size:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .18s;position:relative;}
+.nib:hover{background:var(--pa);color:var(--p2);border-color:rgba(37,99,235,.35);}
+.nib.on{background:var(--pa);color:var(--p);border-color:rgba(37,99,235,.4);}
+/* Tooltip */
+.nib::after,.nl::after{content:attr(data-tip);position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);background:#000c;color:#fff;font-size:9px;padding:3px 7px;border-radius:5px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;font-family:var(--font);font-weight:700;}
+.nib:hover::after,.nl:hover::after{opacity:1;}
+#ham{display:none;}
+@media(max-width:820px){.nav-links{display:none;}#ham{display:flex;}}
+
+/* Mobile menu */
+#mob{position:fixed;top:var(--nh);left:0;right:0;z-index:190;
+  background:rgba(6,11,24,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);
+  padding:8px;display:flex;flex-direction:column;gap:2px;
+  transform:translateY(-110%);transition:transform .3s cubic-bezier(.4,0,.2,1);}
+.light #mob{background:rgba(240,244,255,.98);}
+#mob.open{transform:translateY(0);}
+#mob .nl{padding:10px 14px;border-radius:10px;width:100%;}
+
+/* ══════ AD PLACEHOLDERS ══════ */
+.ad{background:var(--g3);border:1px dashed var(--b2);border-radius:var(--rd2);
+  display:flex;align-items:center;justify-content:center;color:var(--tx3);
+  font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
+  position:relative;}
+.ad::before{content:'Ad';position:absolute;top:4px;left:7px;font-size:8px;color:var(--tx3);}
+.ad-top{width:100%;height:66px;margin-bottom:12px;}
+.ad-side{width:100%;min-height:230px;margin-bottom:12px;}
+.ad-in{width:100%;height:80px;margin:10px 0;}
+#ad-sticky{position:fixed;bottom:0;left:0;right:0;z-index:130;height:52px;
+  background:rgba(6,11,24,.96);backdrop-filter:blur(10px);border-top:1px solid var(--b);
+  display:flex;align-items:center;justify-content:center;color:var(--tx3);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.light #ad-sticky{background:rgba(240,244,255,.96);}
+#ad-sticky-close{position:absolute;right:10px;background:none;border:none;color:var(--tx3);font-size:15px;cursor:pointer;}
+
+/* ══════ PAGE SYSTEM ══════ */
+.page{display:none;min-height:100vh;padding-top:var(--nh);position:relative;z-index:1;}
+.page.on{display:block;}
+#pg-home.on{display:flex;flex-direction:column;}
+
+/* ══════ HOME LAYOUT ══════ */
+.hw{flex:1;display:flex;gap:16px;padding:14px 18px 80px;max-width:1180px;margin:0 auto;width:100%;align-items:flex-start;}
+.hl{flex:1;min-width:0;display:flex;flex-direction:column;gap:12px;}
+.hr{width:295px;flex-shrink:0;display:flex;flex-direction:column;gap:12px;}
+@media(max-width:1000px){.hr{width:265px;}}
+@media(max-width:820px){.hw{flex-direction:column;gap:12px;padding-bottom:110px;}.hr{width:100%;}}
+
+/* ══════ TRUST BAR ══════ */
+.trust{display:flex;gap:12px;flex-wrap:wrap;padding:9px 14px;background:var(--g);border:1px solid var(--b2);border-radius:var(--rd2);align-items:center;}
+.ti{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:var(--tx2);}
+.ti i{color:var(--gr);font-size:11px;}
+
+/* ══════ CALCULATOR CARD ══════ */
+.ccard{background:var(--g);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  border:1px solid var(--b2);border-radius:22px;box-shadow:var(--sh);overflow:hidden;
+  animation:fadeUp .45s cubic-bezier(.34,1.3,.64,1) both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* Topbar */
+.ctop{display:flex;align-items:center;justify-content:space-between;padding:11px 13px 6px;}
+.dots{display:flex;gap:5px;}
+.dot{width:10px;height:10px;border-radius:50%;}
+.d1{background:#ff5f56;}.d2{background:#ffbd2d;}.d3{background:#27c93f;}
+.cbtns{display:flex;gap:4px;}
+.cb{width:28px;height:28px;border-radius:7px;background:var(--g2);border:1px solid var(--b);color:var(--tx2);font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .18s;position:relative;}
+.cb:hover{background:var(--pa);color:var(--p2);border-color:rgba(37,99,235,.3);}
+.cb.on{background:var(--pa);color:var(--p);border-color:rgba(37,99,235,.4);}
+.cb::after{content:attr(data-tip);position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;font-size:8.5px;padding:2px 6px;border-radius:4px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;font-family:var(--font);font-weight:700;}
+.cb:hover::after{opacity:1;}
+
+/* Display */
+.cdisp{
+  margin:0 11px 9px;
+  background:rgba(0,0,0,.35);border:1px solid var(--b);
+  border-radius:18px;padding:13px 15px 11px;
+  min-height:106px;display:flex;flex-direction:column;justify-content:space-between;
+  box-shadow:inset 0 0 18px rgba(37,99,235,.08),0 0 22px rgba(37,99,235,.15);
+  transition:box-shadow .3s;}
+.light .cdisp{background:rgba(255,255,255,.52);}
+.dr{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;}
+.dmode{font-size:9px;font-weight:800;letter-spacing:1.5px;color:var(--p3);background:var(--pa);padding:2px 8px;border-radius:20px;border:1px solid rgba(59,130,246,.25);}
+.dmem{font-size:9px;font-weight:700;color:var(--t);background:var(--ta);padding:2px 8px;border-radius:20px;border:1px solid rgba(6,182,212,.25);opacity:0;transition:opacity .3s;}
+.dmem.show{opacity:1;}
+.dexpr{font-family:var(--mono);font-size:11px;color:var(--tx3);min-height:16px;word-break:break-all;line-height:1.5;}
+.dnum{
+  font-family:var(--mono);
+  font-weight:700;color:var(--tx);
+  text-align:right;word-break:break-all;line-height:1.1;
+  cursor:pointer;transition:color .18s,font-size .15s;
+  user-select:none;
+}
+.dnum.err{color:var(--re);font-size:16px!important;}
+.dnum.prev{color:var(--tx3);}
+.dnum.pop{animation:dpop .16s ease;}
+@keyframes dpop{0%{transform:scale(1.04);color:var(--p3);}100%{transform:scale(1);}}
+.dnum.shake{animation:shake .35s ease;}
+@keyframes shake{0%,100%{transform:translateX(0);}20%,60%{transform:translateX(-5px);}40%,80%{transform:translateX(5px);}}
+.dnum.copied{animation:copiedAnim .4s ease;}
+@keyframes copiedAnim{0%{color:var(--gr);}100%{color:var(--tx);}}
+
+/* Sci panel */
+.sci{overflow:hidden;max-height:0;opacity:0;transition:max-height .38s ease,opacity .28s;}
+.sci.open{max-height:190px;opacity:1;}
+.sgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;padding:0 11px 7px;}
+
+/* Mem row */
+.mrow{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:0 11px 7px;}
+
+/* BUTTONS */
+.btn{
+  height:58px;border-radius:var(--rd2);border:1px solid var(--b);background:var(--g2);
+  color:var(--tx);font-family:var(--mono);font-size:16px;font-weight:600;
+  cursor:pointer;position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  transition:transform .1s,box-shadow .12s,background .15s,border-color .15s;
+  -webkit-tap-highlight-color:transparent;
+  backdrop-filter:blur(4px);
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,.3);}
+.btn:active{transform:scale(.91)!important;box-shadow:none!important;}
+.btn.op{background:var(--pa);color:var(--p3);border-color:rgba(37,99,235,.25);}
+.btn.op:hover{background:rgba(37,99,235,.22);}
+.btn.fn{background:var(--ta);color:var(--t);border-color:rgba(6,182,212,.22);font-size:12px;}
+.btn.fn:hover{background:rgba(6,182,212,.2);}
+.btn.clr{background:var(--rea);color:#fc8181;border-color:rgba(239,68,68,.25);}
+.btn.clr:hover{background:rgba(239,68,68,.2);}
+.btn.mb{background:var(--ama);color:#fcd34d;border-color:rgba(245,158,11,.22);font-size:11px;}
+.btn.mb:hover{background:rgba(245,158,11,.2);}
+.btn.eq{background:var(--eq);color:#fff;border:none;box-shadow:0 4px 22px rgba(37,99,235,.4);font-size:22px;font-weight:800;}
+.btn.eq:hover{box-shadow:0 6px 30px rgba(37,99,235,.6);transform:translateY(-2px);}
+.btn.s2{grid-column:span 2;}
+.btn.z0{justify-content:flex-start;padding-left:19px;}
+/* Main grid */
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;padding:0 11px 11px;}
+/* Ripple */
+.rpl{position:absolute;border-radius:50%;background:rgba(255,255,255,.2);transform:scale(0);animation:rplA .42s linear;pointer-events:none;}
+@keyframes rplA{to{transform:scale(5);opacity:0;}}
+
+/* Voice */
+.vrow{padding:0 11px 11px;}
+.vbtn{width:100%;padding:9px 13px;border-radius:10px;background:linear-gradient(135deg,var(--pa),var(--ta));border:1px solid rgba(37,99,235,.25);color:var(--p3);font-family:var(--font);font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .22s;}
+.vbtn:hover{background:linear-gradient(135deg,rgba(37,99,235,.2),rgba(6,182,212,.16));}
+.vbtn.on{color:var(--re);border-color:rgba(239,68,68,.4);animation:vpuls 1s infinite;}
+@keyframes vpuls{0%,100%{box-shadow:none}50%{box-shadow:0 0 14px rgba(239,68,68,.3)}}
+.vdot{width:7px;height:7px;border-radius:50%;background:currentColor;flex-shrink:0;}
+
+/* Sound toggle */
+.sound-row{padding:0 11px 8px;display:flex;align-items:center;justify-content:space-between;}
+.sound-lbl{font-size:11px;color:var(--tx2);font-weight:700;display:flex;align-items:center;gap:5px;}
+.toggle{width:36px;height:20px;border-radius:10px;background:var(--b2);cursor:pointer;position:relative;transition:background .2s;border:none;}
+.toggle.on{background:var(--p);}
+.toggle::after{content:'';position:absolute;width:14px;height:14px;border-radius:50%;background:#fff;top:3px;left:3px;transition:left .2s;}
+.toggle.on::after{left:19px;}
+
+/* ══════ SIDE PANELS ══════ */
+.panel{background:var(--g);backdrop-filter:blur(16px);border:1px solid var(--b2);border-radius:18px;overflow:hidden;animation:fadeUp .45s .1s cubic-bezier(.34,1.3,.64,1) both;transition:box-shadow .25s;}
+.panel:hover{box-shadow:var(--glow);}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:10px 13px;border-bottom:1px solid var(--b);}
+.pt{font-size:10px;font-weight:800;color:var(--tx2);text-transform:uppercase;letter-spacing:2px;display:flex;align-items:center;gap:6px;}
+.pt i{font-size:10px;}
+.pa2{font-size:10px;color:var(--tx3);background:none;border:none;cursor:pointer;font-family:var(--font);transition:color .18s;padding:2px 6px;border-radius:5px;}
+.pa2:hover{color:var(--re);background:var(--rea);}
+
+/* History */
+.hlist{max-height:215px;overflow-y:auto;}
+.hi{padding:7px 13px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.025);transition:background .13s;display:flex;align-items:center;gap:6px;}
+.hi:hover{background:var(--g2);}
+.hi-info{flex:1;min-width:0;}
+.hi-e{font-family:var(--mono);font-size:10.5px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hi-r{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--tx);}
+.hi-acts{display:flex;gap:3px;}
+.hi-btn{width:22px;height:22px;border-radius:5px;background:var(--g2);border:1px solid var(--b);color:var(--tx3);font-size:10px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .15s;}
+.hi-btn:hover{background:var(--pa);color:var(--p2);}
+.hi-btn.fav.on{color:var(--am);background:var(--ama);}
+.hempty{padding:16px;text-align:center;color:var(--tx3);font-size:11px;}
+
+/* Memory */
+.mval{padding:13px;font-family:var(--mono);font-size:24px;font-weight:700;color:var(--am);text-align:center;}
+.mlbl{font-size:10px;color:var(--tx3);text-align:center;padding-bottom:11px;font-weight:700;}
+
+/* Converter in sidebar */
+.cvwrap{padding:11px 12px 12px;}
+.ctabs{display:flex;gap:3px;margin-bottom:9px;}
+.ctab{flex:1;padding:5px 1px;background:var(--g2);border:1px solid var(--b);border-radius:6px;font-size:9.5px;font-weight:800;color:var(--tx2);cursor:pointer;text-align:center;transition:all .18s;font-family:var(--font);}
+.ctab.on{background:var(--pa);color:var(--p2);border-color:rgba(37,99,235,.35);}
+.cf{margin-bottom:6px;}
+.cf label{display:block;font-size:9px;font-weight:700;color:var(--tx3);margin-bottom:2.5px;text-transform:uppercase;letter-spacing:.5px;}
+.cf input,.cf select{width:100%;background:rgba(0,0,0,.28);border:1px solid var(--b);border-radius:7px;color:var(--tx);font-family:var(--mono);font-size:12px;padding:5.5px 8px;outline:none;transition:border-color .18s;}
+.light .cf input,.light .cf select{background:rgba(255,255,255,.55);}
+.cf input:focus,.cf select:focus{border-color:var(--p);}
+.cf select option{background:#0a1020;}
+.cres{background:var(--pa);border:1px solid rgba(37,99,235,.28);border-radius:9px;padding:9px;text-align:center;font-family:var(--mono);font-size:16px;font-weight:700;color:var(--p3);margin-top:7px;}
+.clbl2{font-size:9px;color:var(--tx3);text-align:center;margin-top:3px;font-weight:700;}
+
+/* Quick export */
+.qact{display:flex;flex-wrap:wrap;gap:5px;padding:10px 12px;}
+.qb{flex:1;min-width:64px;padding:7px 8px;border-radius:8px;background:var(--g2);border:1px solid var(--b);color:var(--tx2);font-family:var(--font);font-size:11px;font-weight:700;cursor:pointer;transition:all .18s;display:flex;align-items:center;gap:4px;justify-content:center;}
+.qb:hover{background:var(--pa);color:var(--p2);border-color:rgba(37,99,235,.3);}
+
+/* ══════ QUICK TOOLS GRID ══════ */
+.qtgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;}
+.qtcard{background:var(--g);border:1px solid var(--b2);border-radius:12px;padding:14px;cursor:pointer;transition:all .2s;text-align:center;}
+.qtcard:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(0,0,0,.3);border-color:rgba(37,99,235,.35);}
+.qtcard i{font-size:24px;margin-bottom:8px;display:block;}
+.qtcard .qtt{font-size:12px;font-weight:800;margin-bottom:3px;}
+.qtcard .qts{font-size:10px;color:var(--tx2);}
+/* Color variants */
+.qt-blue i{color:var(--p2);}  .qt-teal i{color:var(--t);}   .qt-grn i{color:var(--gr);}
+.qt-am i{color:var(--am);}    .qt-pu i{color:var(--pu);}    .qt-re i{color:var(--re);}
+.qt-pi i{color:var(--pi);}
+
+/* ══════ TOOL WIDGETS ══════ */
+.tool-widget{background:var(--g);backdrop-filter:blur(14px);border:1px solid var(--b2);border-radius:16px;overflow:hidden;margin-bottom:16px;animation:fadeUp .4s cubic-bezier(.34,1.3,.64,1) both;}
+.tw-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--b);background:var(--g2);}
+.tw-title{font-size:14px;font-weight:800;display:flex;align-items:center;gap:8px;}
+.tw-title i{font-size:16px;}
+.tw-body{padding:16px;}
+.tw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:12px;}
+.tw-field label{display:block;font-size:10px;font-weight:700;color:var(--tx2);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px;}
+.tw-field input,.tw-field select{width:100%;background:var(--g2);border:1px solid var(--b2);border-radius:8px;color:var(--tx);font-family:var(--font);font-size:13px;padding:9px 12px;outline:none;transition:border-color .18s,box-shadow .18s;}
+.tw-field input:focus,.tw-field select:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(37,99,235,.1);}
+.tw-field select option{background:#0a1020;}
+.tw-result{background:var(--pa);border:1px solid rgba(37,99,235,.28);border-radius:11px;padding:14px;text-align:center;}
+.tw-result .res-num{font-family:var(--mono);font-size:26px;font-weight:700;color:var(--p3);}
+.tw-result .res-lbl{font-size:11px;color:var(--tx2);margin-top:4px;font-weight:600;}
+.tw-result .res-sub{font-size:12px;color:var(--tx2);margin-top:6px;line-height:1.6;}
+.calc-btn{padding:10px 22px;border-radius:9px;background:var(--eq);color:#fff;font-family:var(--font);font-size:13px;font-weight:800;border:none;cursor:pointer;box-shadow:0 4px 18px rgba(37,99,235,.35);transition:all .2s;}
+.calc-btn:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(37,99,235,.55);}
+
+/* ══════ BOTTOM NAV ══════ */
+#bnav{position:fixed;bottom:0;left:0;right:0;z-index:120;background:rgba(6,11,24,.94);backdrop-filter:blur(16px);border-top:1px solid var(--b);display:none;padding:5px 0 calc(5px + env(safe-area-inset-bottom,0px));}
+.light #bnav{background:rgba(240,244,255,.94);}
+@media(max-width:820px){#bnav{display:block;}}
+.bnrow{display:flex;justify-content:space-around;}
+.bni{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px;cursor:pointer;color:var(--tx3);background:none;border:none;font-family:var(--font);transition:color .18s;}
+.bni.on{color:var(--p2);}
+.bni i{font-size:18px;}
+.bni span{font-size:9px;font-weight:700;}
+
+/* ══════ GENERAL PAGE STYLES ══════ */
+.pinner{max-width:880px;margin:0 auto;padding:40px 18px 95px;}
+.phero{text-align:center;margin-bottom:40px;}
+.ptag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--p3);background:var(--pa);padding:4px 13px;border-radius:20px;border:1px solid rgba(37,99,235,.25);margin-bottom:13px;}
+.ph1{font-size:clamp(24px,5vw,42px);font-weight:900;line-height:1.1;letter-spacing:-1.5px;margin-bottom:10px;}
+.ph1 em{font-style:normal;background:var(--eq);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.psub{font-size:14px;color:var(--tx2);max-width:500px;margin:0 auto;line-height:1.75;}
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:24px;}
+.card{background:var(--g);backdrop-filter:blur(12px);border:1px solid var(--b2);border-radius:15px;padding:18px;transition:transform .2s,box-shadow .2s;}
+.card:hover{transform:translateY(-3px);box-shadow:0 8px 26px rgba(37,99,235,.12);}
+.cico{font-size:26px;margin-bottom:9px;}
+.ch{font-size:14px;font-weight:800;margin-bottom:4px;}
+.cp{font-size:12px;color:var(--tx2);line-height:1.6;}
+/* Section */
+.sh2{font-size:19px;font-weight:900;letter-spacing:-.5px;margin-bottom:5px;}
+.sh2 em{font-style:normal;color:var(--p2);}
+.sdiv{height:2px;background:linear-gradient(90deg,var(--p),transparent);border-radius:2px;margin-bottom:18px;}
+/* Btns */
+.bprim{display:inline-flex;align-items:center;gap:7px;padding:11px 24px;border-radius:10px;background:var(--eq);color:#fff;font-family:var(--font);font-size:13px;font-weight:800;cursor:pointer;border:none;box-shadow:0 4px 18px rgba(37,99,235,.35);transition:all .2s;}
+.bprim:hover{transform:translateY(-2px);box-shadow:0 6px 26px rgba(37,99,235,.55);}
+.bsec{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;background:var(--pa);color:var(--p2);font-family:var(--font);font-size:12px;font-weight:800;cursor:pointer;border:1px solid rgba(37,99,235,.28);transition:all .2s;}
+.bsec:hover{background:rgba(37,99,235,.2);}
+/* Table */
+.tw{overflow-x:auto;border-radius:12px;border:1px solid var(--b2);}
+table{width:100%;border-collapse:collapse;font-size:13px;}
+th,td{padding:10px 13px;text-align:left;border-bottom:1px solid var(--b);}
+th{font-size:10px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--tx2);background:var(--g2);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:var(--g3);}
+/* FAQ */
+.fi{border:1px solid var(--b2);border-radius:11px;margin-bottom:7px;overflow:hidden;background:var(--g);}
+.fq{padding:13px 16px;font-size:13px;font-weight:800;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:color .18s;}
+.fq:hover{color:var(--p2);}
+.farr{font-size:14px;color:var(--tx3);transition:transform .3s;}
+.fi.open .farr{transform:rotate(90deg);color:var(--p2);}
+.fa{max-height:0;overflow:hidden;font-size:13px;color:var(--tx2);line-height:1.75;padding:0 16px;transition:max-height .3s,padding .3s;}
+.fi.open .fa{max-height:220px;padding:0 16px 13px;}
+/* Blog */
+.bgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:13px;}
+.bcard{background:var(--g);backdrop-filter:blur(12px);border:1px solid var(--b2);border-radius:15px;overflow:hidden;cursor:pointer;transition:transform .2s,box-shadow .2s;}
+.bcard:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(37,99,235,.14);}
+.bimg{height:105px;display:flex;align-items:center;justify-content:center;font-size:40px;background:linear-gradient(135deg,var(--pa),var(--ta));}
+.bbody{padding:13px;}
+.btag{font-size:9px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--p2);background:var(--pa);padding:2px 7px;border-radius:20px;display:inline-block;margin-bottom:5px;}
+.bh{font-size:13px;font-weight:800;line-height:1.35;margin-bottom:5px;}
+.bm{font-size:10px;color:var(--tx3);font-weight:600;}
+/* Prose */
+.prose{font-size:13.5px;color:var(--tx2);line-height:1.8;}
+.prose h2{font-size:19px;font-weight:900;color:var(--tx);margin:22px 0 7px;letter-spacing:-.4px;}
+.prose h3{font-size:15px;font-weight:800;color:var(--tx);margin:16px 0 6px;}
+.prose p{margin-bottom:11px;}
+.prose ul{margin:0 0 11px 17px;}
+.prose li{margin-bottom:4px;}
+.prose strong{color:var(--tx);font-weight:800;}
+.prose code{font-family:var(--mono);background:var(--g2);padding:1px 5px;border-radius:4px;font-size:12px;color:var(--p3);}
+/* Form */
+.fld{margin-bottom:13px;}
+.fld label{display:block;font-size:11px;font-weight:800;color:var(--tx2);margin-bottom:4px;letter-spacing:.5px;text-transform:uppercase;}
+.fld input,.fld textarea,.fld select{width:100%;background:var(--g);border:1px solid var(--b2);border-radius:9px;color:var(--tx);font-family:var(--font);font-size:13px;padding:10px 13px;outline:none;transition:border-color .18s,box-shadow .18s;}
+.fld input:focus,.fld textarea:focus{border-color:var(--p);box-shadow:0 0 0 3px rgba(37,99,235,.1);}
+.fld textarea{resize:vertical;min-height:85px;}
+.fld select option{background:#0a1020;}
+/* 404 */
+.e4{text-align:center;padding:80px 20px;}
+.e4num{font-size:100px;font-weight:900;letter-spacing:-5px;background:var(--eq);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;}
+/* Footer */
+footer{background:rgba(0,0,0,.22);border-top:1px solid var(--b);padding:22px 18px;text-align:center;}
+.ftl{display:flex;flex-wrap:wrap;justify-content:center;gap:13px;margin-bottom:9px;}
+.ftlk{font-size:11px;color:var(--tx3);cursor:pointer;transition:color .18s;font-weight:700;}
+.ftlk:hover{color:var(--p2);}
+.ftc{font-size:11px;color:var(--tx3);font-weight:600;}
+/* Scroll reveal */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .5s,transform .5s;}
+.rv.vis{opacity:1;transform:translateY(0);}
+/* Toast */
+#toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%) translateY(55px);background:var(--p);color:#fff;padding:9px 20px;border-radius:28px;font-size:12px;font-weight:800;z-index:600;box-shadow:0 4px 18px rgba(37,99,235,.5);transition:transform .32s cubic-bezier(.34,1.4,.64,1);pointer-events:none;white-space:nowrap;}
+#toast.show{transform:translateX(-50%) translateY(0);}
+/* Modal */
+.mbg{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.65);backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:14px;}
+.mbg.open{display:flex;}
+.mbox{background:var(--bg2);border:1px solid var(--b2);border-radius:19px;padding:26px;max-width:500px;width:100%;position:relative;animation:fadeUp .3s cubic-bezier(.34,1.3,.64,1);max-height:88vh;overflow-y:auto;}
+.mbox h2{font-size:19px;font-weight:900;margin-bottom:8px;letter-spacing:-.5px;}
+.mx{position:absolute;top:11px;right:11px;background:var(--g2);border:1px solid var(--b);border-radius:7px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--tx2);font-size:12px;transition:all .18s;}
+.mx:hover{background:var(--rea);color:var(--re);}
+.ssrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;}
+.ssb{padding:6px 13px;border-radius:7px;border:1px solid var(--b2);background:var(--g2);color:var(--tx2);font-size:11px;font-weight:700;cursor:pointer;transition:all .18s;font-family:var(--font);}
+.ssb:hover{background:var(--pa);color:var(--p2);}
+/* Cookie */
+#cookie{position:fixed;bottom:0;left:0;right:0;z-index:350;background:rgba(6,11,24,.97);backdrop-filter:blur(12px);border-top:1px solid var(--b);padding:11px 18px;display:none;align-items:center;gap:12px;flex-wrap:wrap;}
+.light #cookie{background:rgba(240,244,255,.97);}
+#cookie.show{display:flex;}
+#cookie p{font-size:12px;color:var(--tx2);flex:1;min-width:200px;line-height:1.6;}
+#cookie-ok{padding:7px 16px;border-radius:7px;background:var(--eq);color:#fff;font-size:11px;font-weight:800;border:none;cursor:pointer;font-family:var(--font);white-space:nowrap;}
+/* Schema markup visible to Google only */
+</style>
+</head>
+<body>
+<div id="mesh"></div>
+
+<!-- Schema Markup for SEO -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"SuvoCalc","url":"https://suvocalc.com","description":"Free online scientific calculator with 20+ tools","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Suvo"}}
+</script>
+
+<!-- LOADER -->
+<div id="loader"><div class="ld-logo"><i class="fa-solid fa-bolt"></i> SuvoCalc</div><div class="ld-track"><div class="ld-bar"></div></div><div class="ld-t">Loading 20+ calculator tools...</div></div>
+
+<!-- NAVBAR -->
+<nav id="nav" role="navigation" aria-label="Main navigation">
+  <div class="nav-logo" onclick="go('home')"><i class="fa-solid fa-bolt"></i> SuvoCalc <span class="badge">FREE</span></div>
+  <div class="nav-links">
+    <button class="nl on" onclick="go('home')"><i class="fa-solid fa-house"></i> Home</button>
+    <button class="nl" onclick="go('tools')"><i class="fa-solid fa-wrench"></i> Tools</button>
+    <button class="nl" onclick="go('blog')"><i class="fa-solid fa-pen-nib"></i> Blog</button>
+    <button class="nl" onclick="go('about')"><i class="fa-solid fa-circle-info"></i> About</button>
+    <button class="nl" onclick="go('contact')"><i class="fa-regular fa-envelope"></i> Contact</button>
+  </div>
+  <div class="nav-r">
+    <button class="nib" id="themeBtn" onclick="toggleTheme()" data-tip="Dark/Light" aria-label="Toggle theme"><i class="fa-solid fa-moon" id="themeIco"></i></button>
+    <button class="nib" id="langBtn" onclick="toggleLang()" data-tip="Language" aria-label="Switch language"><span id="langTxt">বাং</span></button>
+    <button class="nib" id="ham" onclick="toggleMob()" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+  </div>
+</nav>
+<div id="mob" role="menu">
+  <button class="nl" onclick="go('home');closeMob()"><i class="fa-solid fa-house"></i> Home</button>
+  <button class="nl" onclick="go('tools');closeMob()"><i class="fa-solid fa-wrench"></i> Tools</button>
+  <button class="nl" onclick="go('blog');closeMob()"><i class="fa-solid fa-pen-nib"></i> Blog</button>
+  <button class="nl" onclick="go('about');closeMob()"><i class="fa-solid fa-circle-info"></i> About</button>
+  <button class="nl" onclick="go('contact');closeMob()"><i class="fa-regular fa-envelope"></i> Contact</button>
+  <button class="nl" onclick="go('privacy');closeMob()"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</button>
+  <button class="nl" onclick="go('terms');closeMob()"><i class="fa-solid fa-file-contract"></i> Terms</button>
+  <button class="nl" onclick="go('disclaimer');closeMob()"><i class="fa-solid fa-triangle-exclamation"></i> Disclaimer</button>
+  <button class="nl" onclick="go('faq');closeMob()"><i class="fa-regular fa-circle-question"></i> FAQ</button>
+</div>
+
+<!-- STICKY AD -->
+<div id="ad-sticky"><span>Advertisement</span><button id="ad-sticky-close" onclick="this.parentElement.style.display='none'">✕</button></div>
+
+<!-- ══════════════════════════════════
+     HOME PAGE
+══════════════════════════════════ -->
+<main id="pg-home" class="page on" role="main">
+<div class="hw">
+
+  <!-- LEFT -->
+  <div class="hl">
+    <div class="ad ad-top" role="complementary">Advertisement (728×90) — Replace with AdSense unit</div>
+
+    <div class="trust">
+      <div class="ti"><i class="fa-solid fa-circle-check"></i>100% Free</div>
+      <div class="ti"><i class="fa-solid fa-lock"></i>No Login</div>
+      <div class="ti"><i class="fa-solid fa-shield-halved"></i>Secure</div>
+      <div class="ti"><i class="fa-solid fa-mobile-screen"></i>Works Offline</div>
+      <div class="ti"><i class="fa-solid fa-bolt"></i>Instant Results</div>
+    </div>
+
+    <!-- CALCULATOR -->
+    <div class="ccard" id="calcCard" role="application" aria-label="Calculator">
+      <div class="ctop">
+        <div class="dots"><span class="dot d1"></span><span class="dot d2"></span><span class="dot d3"></span></div>
+        <div class="cbtns">
+          <button class="cb" id="sciBtn" onclick="toggleSci()" data-tip="Scientific" aria-label="Scientific mode"><i class="fa-solid fa-flask"></i></button>
+          <button class="cb" onclick="toggleSci()" data-tip="History" aria-label="History" onclick="document.querySelector('.hr').scrollIntoView()"><i class="fa-solid fa-clock-rotate-left"></i></button>
+          <button class="cb" onclick="exportPDF()" data-tip="Export PDF" aria-label="Export"><i class="fa-solid fa-file-arrow-down"></i></button>
+          <button class="cb" onclick="shareWA()" data-tip="WhatsApp" aria-label="Share WhatsApp"><i class="fa-brands fa-whatsapp"></i></button>
+          <button class="cb" onclick="shareCalc()" data-tip="Share" aria-label="Share"><i class="fa-solid fa-share-nodes"></i></button>
+        </div>
+      </div>
+
+      <div class="cdisp" role="region" aria-label="Display" aria-live="polite">
+        <div class="dr">
+          <span class="dmem" id="memBadge"><i class="fa-solid fa-memory"></i> M:<span id="memBV">0</span></span>
+          <span class="dmode" id="modeL">BASIC</span>
+        </div>
+        <div class="dexpr" id="dExpr" role="status"></div>
+        <div class="dnum" id="dNum" role="textbox" aria-label="Result" aria-readonly="true" ondblclick="copyResult()" title="Double-tap to copy">0</div>
+      </div>
+
+      <!-- Scientific -->
+      <div class="sci" id="sciP" aria-hidden="true">
+        <div class="sgrid">
+          <button class="btn fn" data-a="sin">sin</button><button class="btn fn" data-a="cos">cos</button>
+          <button class="btn fn" data-a="tan">tan</button><button class="btn fn" data-a="log">log</button>
+          <button class="btn fn" data-a="ln">ln</button><button class="btn fn" data-a="sqrt">√x</button>
+          <button class="btn fn" data-a="sq">x²</button><button class="btn fn" data-a="pow">xʸ</button>
+          <button class="btn fn" data-a="pi">π</button><button class="btn fn" data-a="eul">e</button>
+          <button class="btn fn" data-a="fact">n!</button><button class="btn fn" data-a="abs">|x|</button>
+          <button class="btn fn" data-a="inv">1/x</button><button class="btn fn" data-a="ob">(</button>
+          <button class="btn fn" data-a="cb2">)</button>
+        </div>
+      </div>
+
+      <!-- Memory -->
+      <div class="mrow">
+        <button class="btn mb" data-a="mc">MC</button><button class="btn mb" data-a="mr">MR</button>
+        <button class="btn mb" data-a="ms">MS</button><button class="btn mb" data-a="mplus">M+</button>
+        <button class="btn mb" data-a="mminus">M−</button>
+      </div>
+
+      <!-- Main -->
+      <div class="bgrid">
+        <button class="btn clr" data-a="ac"><i class="fa-solid fa-xmark"></i> AC</button>
+        <button class="btn clr" data-a="sign">±</button>
+        <button class="btn fn"  data-a="pct"><i class="fa-solid fa-percent"></i></button>
+        <button class="btn op"  data-a="op"><i class="fa-solid fa-divide"></i></button>
+        <button class="btn" data-a="num">7</button><button class="btn" data-a="num">8</button><button class="btn" data-a="num">9</button>
+        <button class="btn op" data-a="op"><i class="fa-solid fa-xmark"></i></button>
+        <button class="btn" data-a="num">4</button><button class="btn" data-a="num">5</button><button class="btn" data-a="num">6</button>
+        <button class="btn op" data-a="op"><i class="fa-solid fa-minus"></i></button>
+        <button class="btn" data-a="num">1</button><button class="btn" data-a="num">2</button><button class="btn" data-a="num">3</button>
+        <button class="btn op" data-a="op"><i class="fa-solid fa-plus"></i></button>
+        <button class="btn s2 z0" data-a="num" style="font-size:18px;font-weight:800;">0</button>
+        <button class="btn" data-a="dot"><i class="fa-solid fa-circle" style="font-size:8px"></i></button>
+        <button class="btn op" data-a="back"><i class="fa-solid fa-delete-left"></i></button>
+        <button class="btn eq" data-a="eq"><i class="fa-solid fa-equals"></i></button>
+      </div>
+
+      <!-- Voice -->
+      <div class="vrow">
+        <button class="vbtn" id="voiceBtn" onclick="startVoice()" aria-label="Voice input">
+          <span class="vdot"></span>
+          <i class="fa-solid fa-microphone" id="vIco"></i>
+          <span id="vTxt">Voice Input — say "5 plus 3"</span>
+        </button>
+      </div>
+
+      <!-- Sound toggle -->
+      <div class="sound-row">
+        <span class="sound-lbl"><i class="fa-solid fa-volume-high"></i> Sound Effects</span>
+        <button class="toggle on" id="soundToggle" onclick="toggleSound()" aria-label="Toggle sound"></button>
+      </div>
+    </div>
+
+    <!-- Quick Tools -->
+    <div class="rv">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div style="font-size:13px;font-weight:800;color:var(--tx2);display:flex;align-items:center;gap:7px;"><i class="fa-solid fa-calculator" style="color:var(--p2)"></i> Quick Calculator Tools</div>
+        <button class="bsec" onclick="go('tools')" style="font-size:11px;padding:5px 12px;">See All <i class="fa-solid fa-arrow-right"></i></button>
+      </div>
+      <div class="qtgrid">
+        <div class="qtcard qt-blue" onclick="openTool('pct')"><i class="fa-solid fa-percent"></i><div class="qtt">Percentage</div><div class="qts">X% of Y</div></div>
+        <div class="qtcard qt-teal" onclick="openTool('bmi')"><i class="fa-solid fa-weight-scale"></i><div class="qtt">BMI</div><div class="qts">Body Mass Index</div></div>
+        <div class="qtcard qt-grn" onclick="openTool('emi')"><i class="fa-solid fa-coins"></i><div class="qtt">EMI / Loan</div><div class="qts">Monthly payment</div></div>
+        <div class="qtcard qt-am" onclick="openTool('gst')"><i class="fa-solid fa-receipt"></i><div class="qtt">GST</div><div class="qts">Tax calculator</div></div>
+        <div class="qtcard qt-pu" onclick="openTool('age')"><i class="fa-solid fa-cake-candles"></i><div class="qtt">Age</div><div class="qts">From date of birth</div></div>
+        <div class="qtcard qt-re" onclick="openTool('disc')"><i class="fa-solid fa-tag"></i><div class="qtt">Discount</div><div class="qts">Sale price</div></div>
+        <div class="qtcard qt-pi" onclick="openTool('ci')"><i class="fa-solid fa-chart-line"></i><div class="qtt">Compound Int.</div><div class="qts">Investment growth</div></div>
+        <div class="qtcard qt-blue" onclick="openTool('conv')"><i class="fa-solid fa-arrows-rotate"></i><div class="qtt">Converter</div><div class="qts">Units & currency</div></div>
+      </div>
+    </div>
+
+    <div class="ad ad-in" role="complementary">Advertisement — Between Content (728×90)</div>
+  </div>
+
+  <!-- RIGHT -->
+  <div class="hr">
+    <div class="ad ad-side" role="complementary">Advertisement<br>(300×250)<br><br>Replace with<br>AdSense unit</div>
+
+    <!-- History -->
+    <div class="panel" role="region" aria-label="History">
+      <div class="ph">
+        <span class="pt"><i class="fa-solid fa-clock-rotate-left"></i> History</span>
+        <button class="pa2" onclick="clearHist()" aria-label="Clear history"><i class="fa-solid fa-trash-can"></i> Clear</button>
+      </div>
+      <div class="hlist" id="histList" role="list"></div>
+    </div>
+
+    <!-- Memory -->
+    <div class="panel">
+      <div class="ph"><span class="pt"><i class="fa-solid fa-memory"></i> Memory</span></div>
+      <div class="mval" id="memDisp">0</div>
+      <div class="mlbl" id="memLbl">Stored Value</div>
+    </div>
+
+    <!-- Sidebar Converter -->
+    <div class="panel">
+      <div class="ph"><span class="pt"><i class="fa-solid fa-arrows-rotate"></i> Converter</span></div>
+      <div class="cvwrap">
+        <div class="ctabs">
+          <div class="ctab on" onclick="setConv('fx',this)">💱 FX</div>
+          <div class="ctab" onclick="setConv('len',this)">📏 Len</div>
+          <div class="ctab" onclick="setConv('wt',this)">⚖️ Wt</div>
+          <div class="ctab" onclick="setConv('tmp',this)">🌡️ °</div>
+        </div>
+        <div id="cvFields"></div>
+        <div class="cres" id="cvOut">—</div>
+        <div class="clbl2" id="cvLbl"></div>
+      </div>
+    </div>
+
+    <!-- Export -->
+    <div class="panel">
+      <div class="ph"><span class="pt"><i class="fa-solid fa-share-nodes"></i> Share & Export</span></div>
+      <div class="qact">
+        <button class="qb" onclick="copyResult()"><i class="fa-solid fa-copy"></i> Copy</button>
+        <button class="qb" onclick="exportPDF()"><i class="fa-solid fa-file-pdf"></i> PDF</button>
+        <button class="qb" onclick="shareCalc()"><i class="fa-solid fa-link"></i> Link</button>
+        <button class="qb" onclick="shareWA()"><i class="fa-brands fa-whatsapp"></i> WA</button>
+      </div>
+    </div>
+
+    <div class="ad ad-side" style="min-height:180px;" role="complementary">Advertisement (300×180)</div>
+  </div>
+</div>
+<footer>
+  <div class="ftl">
+    <span class="ftlk" onclick="go('about')">About Us</span>
+    <span class="ftlk" onclick="go('contact')">Contact</span>
+    <span class="ftlk" onclick="go('privacy')">Privacy Policy</span>
+    <span class="ftlk" onclick="go('terms')">Terms</span>
+    <span class="ftlk" onclick="go('disclaimer')">Disclaimer</span>
+    <span class="ftlk" onclick="go('faq')">FAQ</span>
+    <span class="ftlk" onclick="go('blog')">Blog</span>
+    <span class="ftlk" onclick="go('tools')">Tools</span>
+  </div>
+  <div class="ftc">© 2025 SuvoCalc.com — 20+ Free Online Calculator Tools | All Rights Reserved</div>
+</footer>
+</main>
+
+<!-- TOOLS PAGE -->
+<div id="pg-tools" class="page">
+<div class="pinner">
+  <div class="phero rv">
+    <div class="ptag"><i class="fa-solid fa-wrench"></i> Free Tools</div>
+    <h1 class="ph1">20+ Free <em>Calculator Tools</em></h1>
+    <p class="psub">Professional-grade calculators for everyday needs — all free, no signup, works offline.</p>
+  </div>
+  <div id="toolsContainer"></div>
+</div>
+<footer><div class="ftc">© 2025 SuvoCalc.com — Free Online Tools</div></footer>
+</div>
+
+<!-- BLOG PAGE -->
+<div id="pg-blog" class="page">
+<div class="pinner">
+  <div class="phero rv"><div class="ptag"><i class="fa-solid fa-pen-nib"></i> Blog</div><h1 class="ph1">Math Tips & <em>Calculator Guides</em></h1><p class="psub">Free guides to help you calculate faster and smarter.</p></div>
+  <div class="bgrid2 rv" id="blogGrid"></div>
+</div>
+<footer><div class="ftc">© 2025 SuvoCalc.com</div></footer>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="pg-about" class="page">
+<div class="pinner">
+  <div class="phero rv"><div class="ptag"><i class="fa-solid fa-circle-info"></i> About Us</div><h1 class="ph1">Built for Everyone Who <em>Calculates</em></h1><p class="psub">SuvoCalc provides 20+ free calculator tools for students, professionals, and everyday users.</p></div>
+  <div class="cards rv">
+    <div class="card"><div class="cico"><i class="fa-solid fa-bullseye" style="color:var(--p2)"></i></div><h3 class="ch">Our Mission</h3><p class="cp">Make calculation fast, beautiful, and accessible to everyone without any cost or login.</p></div>
+    <div class="card"><div class="cico"><i class="fa-solid fa-flask" style="color:var(--t)"></i></div><h3 class="ch">20+ Tools</h3><p class="cp">Scientific calc, BMI, EMI, GST, age calculator, converters and more — all in one place.</p></div>
+    <div class="card"><div class="cico"><i class="fa-solid fa-wifi" style="color:var(--re)"></i><i class="fa-solid fa-slash" style="color:var(--re);font-size:14px;margin-left:-6px"></i></div><h3 class="ch">Works Offline</h3><p class="cp">Install as PWA and use anywhere, even without internet. History saved locally.</p></div>
+    <div class="card"><div class="cico"><i class="fa-solid fa-moon" style="color:var(--pu)"></i></div><h3 class="ch">Smart Design</h3><p class="cp">Auto dark/light mode, glassmorphism UI, smooth animations — premium feel, zero cost.</p></div>
+    <div class="card"><div class="cico"><i class="fa-solid fa-microphone" style="color:var(--am)"></i></div><h3 class="ch">Voice Input</h3><p class="cp">Speak your calculation — "five plus three" becomes 8 instantly. Hands-free math!</p></div>
+    <div class="card"><div class="cico"><i class="fa-solid fa-language" style="color:var(--gr)"></i></div><h3 class="ch">Multi-Language</h3><p class="cp">English and Bengali interface. Serving students across India and Bangladesh.</p></div>
+  </div>
+  <div class="sh2 rv">The <em>Developer</em></div><div class="sdiv"></div>
+  <div class="card rv" style="max-width:400px;">
+    <div class="cico"><i class="fa-solid fa-code" style="color:var(--p2)"></i></div>
+    <h3 class="ch">Suvo — Developer</h3>
+    <p class="cp">Student at Baruipur College, Calcutta University. Passionate about web development and building tools that make everyday tasks easier. SuvoCalc is built with pure HTML, CSS & JavaScript — fast, lightweight, no frameworks.</p>
+    <div style="margin-top:11px;"><button class="bsec" onclick="go('contact')" style="font-size:11px;"><i class="fa-regular fa-envelope"></i> Get in Touch</button></div>
+  </div>
+</div>
+<footer><div class="ftc">© 2025 SuvoCalc.com</div></footer>
+</div>
+
+<!-- CONTACT PAGE -->
+<div id="pg-contact" class="page">
+<div class="pinner">
+  <div class="phero rv"><div class="ptag"><i class="fa-regular fa-envelope"></i> Contact</div><h1 class="ph1">Get in <em>Touch</em></h1><p class="psub">Bug report, feature request, or feedback — we read every message.</p></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;" class="rv cg2">
+    <div>
+      <div class="sh2" style="margin-bottom:5px;"><i class="fa-solid fa-paper-plane" style="color:var(--p2)"></i> <em>Send Message</em></div><div class="sdiv"></div>
+      <div class="fld"><label>Full Name *</label><input type="text" id="cf-n" placeholder="Your name" autocomplete="name"></div>
+      <div class="fld"><label>Email *</label><input type="email" id="cf-e" placeholder="your@email.com" autocomplete="email"></div>
+      <div class="fld"><label>Subject *</label><select id="cf-s"><option value="">Select topic...</option><option>Bug Report</option><option>Feature Request</option><option>General Feedback</option><option>Business / Sponsorship</option><option>Other</option></select></div>
+      <div class="fld"><label>Message *</label><textarea id="cf-m" placeholder="Tell us what's on your mind..."></textarea></div>
+      <div class="fld"><label id="capQ">Security: What is 4 + 9?</label><input type="number" id="cf-c" placeholder="Your answer"></div>
+      <button class="bprim" onclick="submitForm()"><i class="fa-solid fa-paper-plane"></i> Send Message</button>
+    </div>
+    <div>
+      <div class="sh2" style="margin-bottom:5px;"><i class="fa-solid fa-star" style="color:var(--am)"></i> <em>Rate Us</em></div><div class="sdiv"></div>
+      <div class="cards" style="grid-template-columns:1fr;">
+        <div class="card"><div class="cico"><i class="fa-solid fa-star" style="color:var(--am)"></i></div><h3 class="ch">Rate SuvoCalc</h3><p class="cp">Enjoying the tools? Give us a rating!</p>
+          <div style="display:flex;gap:5px;margin-top:9px;font-size:21px;cursor:pointer;" id="stars"><span onclick="doRate(1)">☆</span><span onclick="doRate(2)">☆</span><span onclick="doRate(3)">☆</span><span onclick="doRate(4)">☆</span><span onclick="doRate(5)">☆</span></div>
+        </div>
+        <div class="card"><div class="cico"><i class="fa-solid fa-envelope" style="color:var(--p2)"></i></div><h3 class="ch">Email Us</h3><p class="cp"><strong>hello@suvocalc.com</strong><br>We reply within 2–3 business days.</p></div>
+        <div class="card"><div class="cico"><i class="fa-brands fa-whatsapp" style="color:var(--gr)"></i></div><h3 class="ch">Share SuvoCalc</h3><p class="cp">Spread the word — share with friends!</p><button class="bsec" onclick="shareWA()" style="margin-top:9px;font-size:11px;"><i class="fa-brands fa-whatsapp"></i> Share on WhatsApp</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+<footer><div class="ftc">© 2025 SuvoCalc.com</div></footer>
+</div>
+<style>@media(max-width:600px){.cg2{grid-template-columns:1fr!important;}}</style>
+
+<!-- PRIVACY -->
+<div id="pg-privacy" class="page"><div class="pinner"><div class="phero rv"><div class="ptag"><i class="fa-solid fa-shield-halved"></i> Legal</div><h1 class="ph1"><em>Privacy</em> Policy</h1><p class="psub">Last updated: January 2025</p></div><div class="prose rv"><h2>1. Introduction</h2><p>SuvoCalc ("we","our","us") is committed to protecting your privacy. This policy explains how we handle information when you use suvocalc.com.</p><h2>2. Data We Collect</h2><p><strong>We do not collect personal data on our servers.</strong> All calculation history, memory, and settings are stored locally in your browser's localStorage only — never transmitted anywhere.</p><h2>3. Local Storage</h2><p>We use <code>localStorage</code> to save your history, preferences, and theme. This stays on your device. Clear it anytime via browser settings or the "Clear All" button.</p><h2>4. Cookies</h2><p>We use essential cookies for preferences only. If Google AdSense is enabled, Google may set advertising cookies per their own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">privacy policy</a>. You can opt out at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ad Settings</a>.</p><h2>5. Google AdSense</h2><p>We may display ads via Google AdSense. These may use cookies for ad personalization. All ads are clearly marked as "Advertisement".</p><h2>6. Voice Input</h2><p>Voice processing uses your browser's built-in Web Speech API only. We do not record or transmit audio data.</p><h2>7. Children's Privacy</h2><p>SuvoCalc is safe for all ages and does not knowingly collect data from children under 13.</p><h2>8. Changes</h2><p>We may update this policy. Changes will be posted here with an updated date.</p><h2>9. Contact</h2><p>Questions? <a onclick="go('contact')">Contact us</a> or email <strong>hello@suvocalc.com</strong></p></div></div><footer><div class="ftc">© 2025 SuvoCalc.com</div></footer></div>
+
+<!-- TERMS -->
+<div id="pg-terms" class="page"><div class="pinner"><div class="phero rv"><div class="ptag"><i class="fa-solid fa-file-contract"></i> Legal</div><h1 class="ph1">Terms & <em>Conditions</em></h1><p class="psub">Effective Date: January 2025</p></div><div class="prose rv"><h2>1. Acceptance</h2><p>By using SuvoCalc, you agree to these Terms. If you disagree, please stop using the service.</p><h2>2. Service Description</h2><p>SuvoCalc provides free online calculator tools including scientific calculator, BMI, EMI, GST, age, unit/currency converters, and more.</p><h2>3. Acceptable Use</h2><p>You may not hack, reverse-engineer, scrape, or use the service for unlawful purposes.</p><h2>4. Intellectual Property</h2><p>All code, design, and branding belongs to SuvoCalc's developer. No copying or redistribution without written permission.</p><h2>5. Accuracy Disclaimer</h2><p>Results are for informational purposes only. Do not rely solely on SuvoCalc for critical financial, medical, or engineering decisions. Currency rates are approximate offline values.</p><h2>6. Limitation of Liability</h2><p>SuvoCalc is provided "as is". The developer is not liable for any damages from use of the service.</p><h2>7. Advertising</h2><p>We display ads via Google AdSense, clearly marked. We are not responsible for ad content.</p><h2>8. Governing Law</h2><p>Governed by the laws of India. Disputes subject to courts in West Bengal, India.</p><h2>9. Changes</h2><p>We may modify these terms. Continued use constitutes acceptance.</p></div></div><footer><div class="ftc">© 2025 SuvoCalc.com</div></footer></div>
+
+<!-- DISCLAIMER -->
+<div id="pg-disclaimer" class="page"><div class="pinner"><div class="phero rv"><div class="ptag"><i class="fa-solid fa-triangle-exclamation"></i> Legal</div><h1 class="ph1"><em>Disclaimer</em></h1></div><div class="prose rv"><h2>General Disclaimer</h2><p>SuvoCalc provides information and calculation tools for <strong>general informational and educational purposes only</strong>. We make no warranties about completeness, reliability, or accuracy.</p><h2>Not Professional Advice</h2><p>SuvoCalc is not a substitute for professional financial, tax, medical, legal, or engineering advice. Always consult a qualified professional before making important decisions.</p><h2>Currency Disclaimer</h2><p>Currency exchange rates are <strong>approximate offline rates only</strong>. Always verify with your bank before financial transactions. Rates change constantly and our offline values may not reflect current market rates.</p><h2>BMI & Health Disclaimer</h2><p>BMI is a screening tool, not a diagnostic instrument. Consult a healthcare professional for medical advice.</p><h2>EMI & Financial Disclaimer</h2><p>EMI calculations are estimates only. Actual loan amounts, rates, and terms will vary. Consult your lender for accurate figures.</p><h2>GST Disclaimer</h2><p>GST calculations are approximate. Tax laws change frequently. Consult a tax professional for compliance.</p><h2>Errors and Omissions</h2><p>While we strive for accuracy, we accept no responsibility for errors. If you notice an inaccuracy, please <a onclick="go('contact')">contact us</a>.</p></div></div><footer><div class="ftc">© 2025 SuvoCalc.com</div></footer></div>
+
+<!-- FAQ -->
+<div id="pg-faq" class="page"><div class="pinner"><div class="phero rv"><div class="ptag"><i class="fa-regular fa-circle-question"></i> FAQ</div><h1 class="ph1">Frequently Asked <em>Questions</em></h1><p class="psub">Quick answers to the most common questions about SuvoCalc.</p></div><div id="faqEl" class="rv"></div><div style="text-align:center;margin-top:24px;" class="rv"><p style="color:var(--tx2);font-size:13px;margin-bottom:10px;">Still have questions?</p><button class="bprim" onclick="go('contact')"><i class="fa-regular fa-envelope"></i> Contact Us</button></div></div><footer><div class="ftc">© 2025 SuvoCalc.com</div></footer></div>
+
+<!-- 404 -->
+<div id="pg-404" class="page"><div class="e4"><div class="e4num">404</div><div style="font-size:20px;font-weight:800;margin:13px 0 7px;">Page Not Found</div><div style="font-size:13px;color:var(--tx2);margin-bottom:22px;">The page you're looking for doesn't exist or has moved.</div><button class="bprim" onclick="go('home')"><i class="fa-solid fa-house"></i> Back to Calculator</button></div></div>
+
+<!-- BOTTOM NAV -->
+<nav id="bnav" role="navigation" aria-label="Bottom navigation">
+  <div class="bnrow">
+    <button class="bni on" onclick="go('home')" id="bn-home"><i class="fa-solid fa-house"></i><span>Home</span></button>
+    <button class="bni" onclick="go('tools')" id="bn-tools"><i class="fa-solid fa-wrench"></i><span>Tools</span></button>
+    <button class="bni" onclick="go('blog')" id="bn-blog"><i class="fa-solid fa-pen-nib"></i><span>Blog</span></button>
+    <button class="bni" onclick="go('contact')" id="bn-contact"><i class="fa-regular fa-envelope"></i><span>Contact</span></button>
+    <button class="bni" onclick="go('faq')" id="bn-faq"><i class="fa-regular fa-circle-question"></i><span>FAQ</span></button>
+  </div>
+</nav>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<div class="mbg" id="mbg" onclick="closeModal()"><div class="mbox" onclick="event.stopPropagation()" role="dialog" aria-modal="true"><button class="mx" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button><h2 id="mTitle"></h2><div class="prose" id="mBody"></div><div class="ssrow" id="mShare"></div></div></div>
+<div id="cookie" class="show"><p>🍪 We use cookies to enhance your experience and display relevant ads. <span onclick="go('privacy')" style="color:var(--p3);cursor:pointer;text-decoration:underline;">Privacy Policy</span></p><button id="cookie-ok" onclick="acceptCookie()">Accept & Continue</button></div>
+
+<script>
+/* ═══════════════════════════════════════════
+   LOADER
+═══════════════════════════════════════════ */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('out'),1400));
+
+/* ═══════════════════════════════════════════
+   THEME
+═══════════════════════════════════════════ */
+let isL=false;
+(()=>{
+  const s=localStorage.getItem('sc_t'),h=new Date().getHours();
+  if(s==='light'||(s===null&&h>=7&&h<19)){
+    isL=true;document.body.classList.add('light');
+    document.getElementById('themeIco').className='fa-solid fa-sun';
+  }
+})();
+function toggleTheme(){
+  isL=!isL;document.body.classList.toggle('light',isL);
+  document.getElementById('themeIco').className=isL?'fa-solid fa-sun':'fa-solid fa-moon';
+  localStorage.setItem('sc_t',isL?'light':'dark');
+}
+
+/* ═══════════════════════════════════════════
+   LANGUAGE
+═══════════════════════════════════════════ */
+let isBn=false;
+function toggleLang(){
+  isBn=!isBn;
+  document.getElementById('langTxt').textContent=isBn?'ENG':'বাং';
+  document.getElementById('vTxt').textContent=isBn?'ভয়েস — বলো "৫ যোগ ৩"':'Voice Input — say "5 plus 3"';
+  document.getElementById('memLbl').textContent=isBn?'সংরক্ষিত মান':'Stored Value';
+}
+
+/* ═══════════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════════ */
+const PAGES=['home','tools','blog','about','contact','privacy','terms','disclaimer','faq','404'];
+const ptitles={home:'SuvoCalc — 20+ Free Online Calculator Tools',tools:'Free Calculator Tools — BMI, EMI, GST, Age, Converter | SuvoCalc',blog:'Math Blog & Guides — SuvoCalc',about:'About SuvoCalc — Free Online Calculators',contact:'Contact SuvoCalc',privacy:'Privacy Policy — SuvoCalc',terms:'Terms & Conditions — SuvoCalc',disclaimer:'Disclaimer — SuvoCalc',faq:'FAQ — SuvoCalc'};
+function go(id){
+  PAGES.forEach(p=>document.getElementById('pg-'+p).classList.toggle('on',p===id));
+  document.querySelectorAll('.nl').forEach(l=>l.classList.remove('on'));
+  document.querySelectorAll('.nl').forEach(l=>{if(l.textContent.toLowerCase().includes(id.slice(0,4)))l.classList.add('on');});
+  document.querySelectorAll('.bni').forEach(b=>b.classList.toggle('on',b.id==='bn-'+id));
+  window.scrollTo({top:0,behavior:'smooth'});
+  document.title=ptitles[id]||'SuvoCalc — Free Online Calculator';
+  setTimeout(doReveal,150);
+  closeMob();
+  if(id==='tools')renderTools();
+}
+function openTool(id){go('tools');setTimeout(()=>{const el=document.getElementById('tool-'+id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},500);}
+function toggleMob(){const m=document.getElementById('mob');m.classList.toggle('open');}
+function closeMob(){document.getElementById('mob').classList.remove('open');}
+document.addEventListener('click',e=>{if(!e.target.closest('#ham')&&!e.target.closest('#mob'))closeMob();});
+
+/* Modal */
+function openModal(t,b,sh=''){document.getElementById('mTitle').textContent=t;document.getElementById('mBody').innerHTML=b;document.getElementById('mShare').innerHTML=sh;document.getElementById('mbg').classList.add('open');}
+function closeModal(){document.getElementById('mbg').classList.remove('open');}
+
+/* Toast */
+const toastEl=document.getElementById('toast');let toastT;
+function toast(m,d=2200){toastEl.textContent=m;toastEl.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('show'),d);}
+
+/* Cookie */
+function acceptCookie(){document.getElementById('cookie').classList.remove('show');localStorage.setItem('ck','1');}
+if(localStorage.getItem('ck'))document.getElementById('cookie').classList.remove('show');
+
+/* Scroll reveal */
+function doReveal(){document.querySelectorAll('.rv').forEach(el=>{const r=el.getBoundingClientRect();if(r.top<window.innerHeight-45)el.classList.add('vis');});}
+window.addEventListener('scroll',doReveal,{passive:true});
+doReveal();
+
+/* ═══════════════════════════════════════════
+   SOUND
+═══════════════════════════════════════════ */
+let soundOn=true,aCtx;
+function toggleSound(){soundOn=!soundOn;document.getElementById('soundToggle').classList.toggle('on',soundOn);toast(soundOn?'🔊 Sound ON':'🔇 Sound OFF');}
+function beep(t){
+  if(!soundOn)return;
+  try{
+    if(!aCtx)aCtx=new(window.AudioContext||window.webkitAudioContext)();
+    const o=aCtx.createOscillator(),g=aCtx.createGain();
+    o.connect(g);g.connect(aCtx.destination);o.type='sine';
+    o.frequency.value=t==='eq'?920:t==='op'?560:t==='clr'?340:700;
+    g.gain.setValueAtTime(.055,aCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,aCtx.currentTime+.055);
+    o.start();o.stop(aCtx.currentTime+.055);
+  }catch(e){}
+}
+
+/* ═══════════════════════════════════════════
+   CALCULATOR CORE
+═══════════════════════════════════════════ */
+let cur='0',buf='',mem=0;
+let hist=[];try{hist=JSON.parse(localStorage.getItem('sc_h')||'[]');}catch(e){hist=[];}
+const dNum=document.getElementById('dNum');
+const dExpr=document.getElementById('dExpr');
+const memBadge=document.getElementById('memBadge');
+const memBV=document.getElementById('memBV');
+const memDisp=document.getElementById('memDisp');
+
+function fmt(n){
+  if(typeof n!=='number')return String(n);
+  if(!isFinite(n))return n>0?'∞':'-∞';
+  if(isNaN(n))return 'Error';
+  if(Math.abs(n)>=1e15||(Math.abs(n)<1e-9&&n!==0))return n.toExponential(6);
+  return parseFloat(n.toPrecision(12)).toString();
+}
+
+function adjustFontSize(){
+  const len=dNum.textContent.length;
+  dNum.style.fontSize=len>16?'18px':len>12?'24px':len>9?'30px':'clamp(28px,7vw,40px)';
+}
+
+function safe(expr){
+  let e=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-')
+    .replace(/π/g,'('+Math.PI+')').replace(/\be\b/g,'('+Math.E+')');
+  const cl=e.replace(/\d+\.?\d*(?:e[+\-]?\d+)?/gi,'').replace(/[+\-*/.()]/g,'').trim();
+  if(cl.length)return null;
+  let o=(e.match(/\(/g)||[]).length,c=(e.match(/\)/g)||[]).length;
+  e+=')'.repeat(Math.max(0,o-c));
+  try{const r=Function('"use strict";return('+e+')')();return(typeof r==='number'&&!isNaN(r))?r:null;}
+  catch{return null;}
+}
+
+function fullE(){return buf+cur;}
+function setD(v,expr='',cls=''){
+  dNum.className='dnum'+(cls?' '+cls:'');
+  dNum.textContent=v;dExpr.textContent=expr;
+  adjustFontSize();
+  if(!cls.includes('err')){dNum.classList.add('pop');setTimeout(()=>dNum.classList.remove('pop'),200);}
+}
+
+function act(a,v){
+  if(navigator.vibrate)navigator.vibrate(7);
+  switch(a){
+    case'ac':buf='';cur='0';setD('0','');break;
+    case'back':
+      if(buf&&cur==='0')buf=buf.slice(0,-1);
+      else cur=cur.length>1?cur.slice(0,-1):'0';
+      {let r=safe(fullE());setD(r!==null?fmt(r):cur,fullE(),r!==null?'prev':'');}break;
+    case'sign':cur=cur.startsWith('-')?cur.slice(1):'-'+cur;setD(cur,fullE());break;
+    case'pct':cur=fmt(parseFloat(cur)/100);setD(cur,fullE());break;
+    case'dot':if(!cur.includes('.'))cur+='.';setD(cur,fullE());break;
+    case'num':
+      if(cur==='0'||cur==='-0')cur=v;else cur+=v;
+      {let r=safe(fullE());setD(r!==null?fmt(r):cur,fullE(),r!==null?'prev':'');}break;
+    case'op':
+      {const m={'+':'+','−':'-','×':'*','÷':'/'};
+       // Handle FA icon text
+       const sym=v.includes('fa-')?v:v;
+       let op=m[v]||v;
+       // Icon buttons use data-v attribute
+       buf+=cur+op;cur='0';setD('0',fullE());}break;
+    case'ob':buf+='(';setD(cur,fullE());break;
+    case'cb2':{buf+=cur+')';cur='0';let r=safe(fullE());setD(r!==null?fmt(r):fullE(),fullE(),r!==null?'prev':'');}break;
+    case'eq':{
+      let f=fullE(),r=safe(f);
+      if(r===null){setD('Error',f,'err');dNum.classList.add('shake');setTimeout(()=>dNum.classList.remove('shake'),400);return;}
+      pushH(f,fmt(r));cur=fmt(r);buf='';setD(fmt(r),f+' =');}break;
+    case'sin':{let r=Math.sin(parseFloat(cur)*Math.PI/180);pushH('sin('+cur+')',fmt(r));cur=fmt(r);setD(cur);}break;
+    case'cos':{let r=Math.cos(parseFloat(cur)*Math.PI/180);pushH('cos('+cur+')',fmt(r));cur=fmt(r);setD(cur);}break;
+    case'tan':{let r=Math.tan(parseFloat(cur)*Math.PI/180);pushH('tan('+cur+')',fmt(r));cur=fmt(r);setD(cur);}break;
+    case'log':{let r=Math.log10(parseFloat(cur));pushH('log('+cur+')',fmt(r));cur=fmt(r);setD(cur);}break;
+    case'ln':{let r=Math.log(parseFloat(cur));pushH('ln('+cur+')',fmt(r));cur=fmt(r);setD(cur);}break;
+    case'sqrt':{let r=Math.sqrt(parseFloat(cur));pushH('√('+cur+')',fmt(r));cur=fmt(r);setD(cur);}break;
+    case'sq':{let r=parseFloat(cur)**2;pushH(cur+'²',fmt(r));cur=fmt(r);setD(cur);}break;
+    case'pow':buf+=cur+'**';cur='0';setD('0',fullE());break;
+    case'pi':cur=fmt(Math.PI);setD(cur,'π');break;
+    case'eul':cur=fmt(Math.E);setD(cur,'e');break;
+    case'fact':{let n=Math.floor(Math.abs(parseFloat(cur))),r=1;if(n>170)r=Infinity;else for(let i=2;i<=n;i++)r*=i;pushH(cur+'!',fmt(r));cur=fmt(r);setD(cur);}break;
+    case'abs':{let r=Math.abs(parseFloat(cur));pushH('|'+cur+'|',fmt(r));cur=fmt(r);setD(cur);}break;
+    case'inv':{let r=1/parseFloat(cur);pushH('1/'+cur,fmt(r));cur=fmt(r);setD(cur);}break;
+    case'ms':mem=parseFloat(cur)||0;updMem();toast('💾 Memory Saved');break;
+    case'mr':cur=fmt(mem);setD(cur,fullE());break;
+    case'mc':mem=0;updMem();toast('🗑️ Memory Cleared');break;
+    case'mplus':mem+=parseFloat(cur)||0;updMem();toast('M+ = '+fmt(mem));break;
+    case'mminus':mem-=parseFloat(cur)||0;updMem();toast('M− = '+fmt(mem));break;
+  }
+  try{localStorage.setItem('sc_mem',mem);}catch(e){}
+}
+try{const sm=localStorage.getItem('sc_mem');if(sm!==null){mem=parseFloat(sm)||0;updMem();}}catch(e){}
+
+function updMem(){memBV.textContent=fmt(mem);memDisp.textContent=fmt(mem);memBadge.classList.toggle('show',mem!==0);}
+
+/* Button wiring — handle FA icon buttons */
+document.querySelectorAll('.btn[data-a]').forEach(btn=>{
+  btn.addEventListener('click',function(e){
+    const rpl=document.createElement('span');rpl.className='rpl';
+    const rc=btn.getBoundingClientRect(),sz=Math.max(rc.width,rc.height)*2;
+    rpl.style.cssText=`width:${sz}px;height:${sz}px;left:${e.clientX-rc.left-sz/2}px;top:${e.clientY-rc.top-sz/2}px`;
+    btn.appendChild(rpl);setTimeout(()=>rpl.remove(),450);
+    const a=this.dataset.a;
+    beep(a==='eq'?'eq':a==='ac'||a==='back'?'clr':this.classList.contains('op')?'op':'num');
+    // Get value: for num buttons use text; for icon op buttons use data-v or guess from icon
+    let v=this.textContent.trim();
+    if(a==='op'){
+      // Detect which operator from class context
+      const icons={'fa-divide':'÷','fa-xmark':'×','fa-minus':'−','fa-plus':'+','fa-percent':'%'};
+      const ico=this.querySelector('i');
+      if(ico){for(const [cls,sym] of Object.entries(icons)){if(ico.classList.contains(cls)){v=sym;break;}}}
+    }
+    act(a,v);
+  });
+});
+
+/* Keyboard */
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  if(!document.getElementById('pg-home').classList.contains('on'))return;
+  if('0123456789'.includes(e.key)){act('num',e.key);return;}
+  const km={'+':'op-+','-':'op-−','*':'op-×','/':'op-÷','.':'dot','%':'pct','Enter':'eq','=':'eq','Backspace':'back','Escape':'ac'};
+  const kv=km[e.key];
+  if(kv){if(kv.startsWith('op-'))act('op',kv.slice(3));else act(kv);if(e.key==='/')e.preventDefault();}
+});
+
+/* Sci toggle */
+let sciOn=false;
+function toggleSci(){
+  sciOn=!sciOn;
+  const p=document.getElementById('sciP');p.classList.toggle('open',sciOn);p.setAttribute('aria-hidden',String(!sciOn));
+  document.getElementById('sciBtn').classList.toggle('on',sciOn);
+  document.getElementById('modeL').textContent=sciOn?'SCIENTIFIC':'BASIC';
+  toast(sciOn?'🔬 Scientific Mode ON':'📱 Basic Mode');
+}
+
+/* ═══════════════════════════════════════════
+   HISTORY
+═══════════════════════════════════════════ */
+let favs=new Set(JSON.parse(localStorage.getItem('sc_favs')||'[]'));
+function pushH(expr,res){
+  hist.unshift({expr,res,t:Date.now(),fav:false});
+  if(hist.length>100)hist.pop();
+  try{localStorage.setItem('sc_h',JSON.stringify(hist));}catch(e){}
+  renderH();
+}
+function clearHist(){hist=[];favs.clear();try{localStorage.removeItem('sc_h');localStorage.removeItem('sc_favs');}catch(e){}renderH();toast('🗑️ History cleared');}
+function delH(i){hist.splice(i,1);try{localStorage.setItem('sc_h',JSON.stringify(hist));}catch(e){}renderH();}
+function togFav(i){hist[i].fav=!hist[i].fav;try{localStorage.setItem('sc_h',JSON.stringify(hist));}catch(e){}renderH();toast(hist[i].fav?'⭐ Favorited!':'Removed from favorites');}
+function useH(i){cur=hist[i].res;buf='';setD(cur,hist[i].expr+' =');}
+function renderH(){
+  const el=document.getElementById('histList');if(!el)return;
+  if(!hist.length){el.innerHTML='<div class="hempty">No calculations yet</div>';return;}
+  el.innerHTML=hist.slice(0,35).map((h,i)=>`
+    <div class="hi" role="listitem">
+      <div class="hi-info" onclick="useH(${i})" style="cursor:pointer;flex:1;min-width:0;">
+        <div class="hi-e">${esc(h.expr)}</div>
+        <div class="hi-r">${esc(h.res)}</div>
+      </div>
+      <div class="hi-acts">
+        <button class="hi-btn fav${h.fav?' on':''}" onclick="togFav(${i})" aria-label="Favorite"><i class="fa-${h.fav?'solid':'regular'} fa-star"></i></button>
+        <button class="hi-btn" onclick="delH(${i})" aria-label="Delete"><i class="fa-solid fa-trash-can"></i></button>
+      </div>
+    </div>`).join('');
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+renderH();
+
+/* ═══════════════════════════════════════════
+   VOICE INPUT
+═══════════════════════════════════════════ */
+let vRec=null,vOn=false;
+function startVoice(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('🚫 Voice not supported in this browser');return;}
+  if(vOn){try{vRec&&vRec.stop();}catch(e){}return;}
+  vRec=new SR();vRec.lang='en-IN';vRec.interimResults=false;vRec.maxAlternatives=5;
+  const vb=document.getElementById('voiceBtn'),vt=document.getElementById('vTxt'),vi=document.getElementById('vIco');
+  vOn=true;vb.classList.add('on');vt.textContent='🔴 Listening...';vi.className='fa-solid fa-circle-stop';
+  vRec.start();
+  vRec.onresult=ev=>{
+    vOn=false;vb.classList.remove('on');vi.className='fa-solid fa-microphone';
+    let t=ev.results[0][0].transcript.toLowerCase()
+      .replace(/\bplus\b|\badd\b/g,'+').replace(/\bminus\b|\bsubtract\b/g,'-')
+      .replace(/\btimes\b|\bmultiply\b|\binto\b/g,'×').replace(/\bdivided by\b|\bdivide\b/g,'÷')
+      .replace(/\bequals?\b/g,'=').replace(/\bpoint\b/g,'.').replace(/\bpercent\b/g,'%')
+      .replace(/[^0-9+\-×÷=.% ]/g,'').trim();
+    vt.textContent=isBn?'ভয়েস — বলো "৫ যোগ ৩"':'Voice Input — say "5 plus 3"';
+    const m=t.replace('=','').match(/^(-?[\d.]+)\s*([+\-×÷])\s*(-?[\d.]+)/);
+    if(m){buf='';cur=m[1];act('op',m[2]);cur=m[3];act('eq');toast('🎤 ✓ '+dNum.textContent);}
+    else toast('🎤 Could not parse: "'+t+'"');
+    vRec=null;
+  };
+  vRec.onerror=()=>{vOn=false;vb.classList.remove('on');vi.className='fa-solid fa-microphone';vRec=null;};
+  vRec.onend=()=>{vOn=false;vb.classList.remove('on');vi.className='fa-solid fa-microphone';vRec=null;};
+  setTimeout(()=>{if(vRec){try{vRec.stop();}catch(e){}}},9000);
+}
+
+/* ═══════════════════════════════════════════
+   COPY / SHARE / EXPORT
+═══════════════════════════════════════════ */
+function copyResult(){
+  const t=dNum.textContent;
+  const copy=()=>{try{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');document.body.removeChild(ta);}catch(e){}};
+  if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{}).catch(copy);else copy();
+  dNum.classList.add('copied');setTimeout(()=>dNum.classList.remove('copied'),400);
+  toast('📋 Copied: '+t);
+}
+function shareCalc(){
+  const u=location.href,t='Check out SuvoCalc — 20+ free online calculators!\n'+u;
+  if(navigator.share)navigator.share({title:'SuvoCalc',text:t,url:u}).catch(()=>navigator.clipboard&&navigator.clipboard.writeText(u).then(()=>toast('🔗 Link copied!')));
+  else if(navigator.clipboard)navigator.clipboard.writeText(u).then(()=>toast('🔗 Link copied!'));
+}
+function shareWA(){window.open('https://wa.me/?text='+encodeURIComponent('⚡ SuvoCalc — 20+ free online calculators: '+location.href+' | My result: '+dNum.textContent),'_blank','noopener');}
+function exportPDF(){
+  const rows=hist.slice(0,30).map(h=>`<tr><td>${esc(h.expr)}</td><td style="font-weight:700">${esc(h.res)}</td></tr>`).join('');
+  const html=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>SuvoCalc Export</title><style>body{font-family:Arial,sans-serif;padding:32px;color:#000;}h1{font-size:22px;margin-bottom:4px;}p{color:#555;font-size:12px;margin-bottom:16px;}table{width:100%;border-collapse:collapse;font-size:13px;}th,td{padding:9px;border:1px solid #ddd;text-align:left;}th{background:#f0f4ff;font-weight:700;}.cr{font-size:20px;font-weight:700;color:#2563eb;margin:14px 0 3px;}</style></head><body><h1>⚡ SuvoCalc — Calculation History</h1><p>Exported: ${new Date().toLocaleString()} | suvocalc.com</p><div class="cr">Current: ${esc(dNum.textContent)}</div>${rows.length?`<table><thead><tr><th>Expression</th><th>Result</th></tr></thead><tbody>${rows}</tbody></table>`:'<p>No history.</p>'}</body></html>`;
+  const w=window.open('','_blank','noopener');if(w){w.document.write(html);w.document.close();setTimeout(()=>w.print(),400);}
+}
+
+/* ═══════════════════════════════════════════
+   CONVERTER (SIDEBAR)
+═══════════════════════════════════════════ */
+const cvCfg={
+  fx:{lbl:'Currency (approx offline — verify with bank)',u:['USD','BDT','INR','EUR','GBP','JPY','AED','SAR','CAD','AUD'],r:{USD:1,BDT:110,INR:83.5,EUR:.92,GBP:.79,JPY:150,AED:3.67,SAR:3.75,CAD:1.36,AUD:1.54}},
+  len:{lbl:'Length',u:['m','km','cm','mm','ft','in','mi','yd'],r:{m:1,km:.001,cm:100,mm:1000,ft:3.28084,in:39.3701,mi:.000621371,yd:1.09361}},
+  wt:{lbl:'Weight',u:['kg','g','lb','oz','t','mg'],r:{kg:1,g:1000,lb:2.20462,oz:35.274,t:.001,mg:1e6}},
+  tmp:{lbl:'Temperature',u:['°C','°F','K'],r:null},
+};
+let cvM='fx';
+function setConv(m,el){cvM=m;el.closest('.cvwrap').querySelectorAll('.ctab').forEach(t=>t.classList.remove('on'));el.classList.add('on');renderCV();}
+function renderCV(){
+  const c=cvCfg[cvM],opts=c.u.map(u=>`<option>${u}</option>`).join('');
+  const el=document.getElementById('cvFields');if(!el)return;
+  el.innerHTML=`<div class="cf"><label>Value</label><input type="number" id="cv1" value="1" oninput="doCV()"></div>
+  <div class="cf"><label>From</label><select id="cf1" onchange="doCV()">${opts}</select></div>
+  <div class="cf"><label>To</label><select id="ct1" onchange="doCV()">${opts}</select></div>`;
+  document.getElementById('ct1').value=c.u[1];
+  document.getElementById('cvLbl').textContent=c.lbl;doCV();
+}
+function doCV(){
+  try{
+    const v=parseFloat(document.getElementById('cv1').value)||0;
+    const f=document.getElementById('cf1').value,t=document.getElementById('ct1').value;
+    const c=cvCfg[cvM];let res;
+    if(cvM==='tmp'){
+      if(f==='°C'&&t==='°F')res=v*9/5+32;else if(f==='°F'&&t==='°C')res=(v-32)*5/9;
+      else if(f==='°C'&&t==='K')res=v+273.15;else if(f==='K'&&t==='°C')res=v-273.15;
+      else if(f==='°F'&&t==='K')res=(v-32)*5/9+273.15;else if(f==='K'&&t==='°F')res=(v-273.15)*9/5+32;
+      else res=v;
+    }else res=v/c.r[f]*c.r[t];
+    document.getElementById('cvOut').textContent=fmt(res)+' '+t;
+  }catch(e){}
+}
+renderCV();
+
+/* ═══════════════════════════════════════════
+   TOOLS PAGE — 10 CALCULATOR WIDGETS
+═══════════════════════════════════════════ */
+const toolDefs=[
+  {id:'pct',ico:'fa-percent',clr:'qt-blue',title:'Percentage Calculator',desc:'Calculate X% of Y, percentage change, and more',
+   fields:[{id:'pA',lbl:'Percentage (%)',ph:'e.g. 15'},{id:'pB',lbl:'Of Value',ph:'e.g. 200'}],
+   calc:()=>{const a=parseFloat(document.getElementById('pA').value)||0,b=parseFloat(document.getElementById('pB').value)||0;const r=a/100*b;document.getElementById('res-pct').innerHTML=`<div class="res-num">${fmt(r)}</div><div class="res-lbl">${a}% of ${b}</div><div class="res-sub">${a}% increase from ${b} = ${fmt(b+r)}<br>${a}% decrease from ${b} = ${fmt(b-r)}</div>`;}},
+  {id:'bmi',ico:'fa-weight-scale',clr:'qt-teal',title:'BMI Calculator',desc:'Body Mass Index — check your healthy weight range',
+   fields:[{id:'bH',lbl:'Height (cm)',ph:'e.g. 170'},{id:'bW',lbl:'Weight (kg)',ph:'e.g. 65'}],
+   calc:()=>{const h=parseFloat(document.getElementById('bH').value)/100||1,w=parseFloat(document.getElementById('bW').value)||0;const bmi=w/(h*h);const cat=bmi<18.5?'Underweight':bmi<25?'✅ Normal':'Overweight (BMI>25)';document.getElementById('res-bmi').innerHTML=`<div class="res-num">${fmt(bmi)}</div><div class="res-lbl">BMI Score</div><div class="res-sub">Category: <strong>${cat}</strong><br>Healthy range for your height: ${fmt(18.5*h*h)}–${fmt(24.9*h*h)} kg</div>`;}},
+  {id:'emi',ico:'fa-coins',clr:'qt-grn',title:'EMI / Loan Calculator',desc:'Calculate monthly EMI for home, car, or personal loans',
+   fields:[{id:'eP',lbl:'Loan Amount (₹)',ph:'e.g. 500000'},{id:'eR',lbl:'Annual Interest Rate (%)',ph:'e.g. 8.5'},{id:'eN',lbl:'Tenure (months)',ph:'e.g. 60'}],
+   calc:()=>{const P=parseFloat(document.getElementById('eP').value)||0,r=parseFloat(document.getElementById('eR').value)/12/100||.001,n=parseInt(document.getElementById('eN').value)||1;const emi=P*r*Math.pow(1+r,n)/(Math.pow(1+r,n)-1);const total=emi*n;document.getElementById('res-emi').innerHTML=`<div class="res-num">₹${fmt(Math.round(emi))}/mo</div><div class="res-lbl">Monthly EMI</div><div class="res-sub">Total Payment: ₹${fmt(Math.round(total))}<br>Total Interest: ₹${fmt(Math.round(total-P))}<br>Principal: ₹${fmt(P)}</div>`;}},
+  {id:'gst',ico:'fa-receipt',clr:'qt-am',title:'GST Calculator (India)',desc:'Calculate GST for 5%, 12%, 18%, 28% rates',
+   fields:[{id:'gA',lbl:'Amount (₹)',ph:'e.g. 1000'},{id:'gR',lbl:'GST Rate (%)',ph:'e.g. 18',type:'select',opts:['5','12','18','28']}],
+   calc:()=>{const a=parseFloat(document.getElementById('gA').value)||0,r=parseFloat(document.getElementById('gR').value)||18;const gst=a*r/100;document.getElementById('res-gst').innerHTML=`<div class="res-num">₹${fmt(gst)}</div><div class="res-lbl">GST Amount (${r}%)</div><div class="res-sub">Original: ₹${fmt(a)}<br>GST @ ${r}%: ₹${fmt(gst)}<br>Total (incl. GST): ₹${fmt(a+gst)}</div>`;}},
+  {id:'age',ico:'fa-cake-candles',clr:'qt-pu',title:'Age Calculator',desc:'Calculate exact age from date of birth',
+   fields:[{id:'aD',lbl:'Date of Birth',ph:'',type:'date'}],
+   calc:()=>{const d=new Date(document.getElementById('aD').value);const now=new Date();if(isNaN(d)){document.getElementById('res-age').innerHTML='<div class="res-num">—</div><div class="res-lbl">Enter DOB</div>';return;}let y=now.getFullYear()-d.getFullYear(),mo=now.getMonth()-d.getMonth(),da=now.getDate()-d.getDate();if(da<0){mo--;da+=new Date(now.getFullYear(),now.getMonth(),0).getDate();}if(mo<0){y--;mo+=12;}const days=Math.floor((now-d)/86400000);document.getElementById('res-age').innerHTML=`<div class="res-num">${y} yrs</div><div class="res-lbl">Age</div><div class="res-sub">${y} years, ${mo} months, ${da} days<br>Total days lived: ${days.toLocaleString()}</div>`;}},
+  {id:'disc',ico:'fa-tag',clr:'qt-re',title:'Discount Calculator',desc:'Calculate sale price after discount',
+   fields:[{id:'dO',lbl:'Original Price (₹)',ph:'e.g. 1200'},{id:'dP',lbl:'Discount (%)',ph:'e.g. 25'}],
+   calc:()=>{const o=parseFloat(document.getElementById('dO').value)||0,p=parseFloat(document.getElementById('dP').value)||0;const disc=o*p/100;document.getElementById('res-disc').innerHTML=`<div class="res-num">₹${fmt(o-disc)}</div><div class="res-lbl">Sale Price</div><div class="res-sub">You Save: ₹${fmt(disc)} (${p}%)<br>Original: ₹${fmt(o)}</div>`;}},
+  {id:'ci',ico:'fa-chart-line',clr:'qt-pi',title:'Compound Interest',desc:'Calculate investment growth with compound interest',
+   fields:[{id:'ciP',lbl:'Principal (₹)',ph:'e.g. 100000'},{id:'ciR',lbl:'Annual Rate (%)',ph:'e.g. 8'},{id:'ciN',lbl:'Years',ph:'e.g. 5'}],
+   calc:()=>{const P=parseFloat(document.getElementById('ciP').value)||0,r=parseFloat(document.getElementById('ciR').value)/100||.01,n=parseFloat(document.getElementById('ciN').value)||1;const A=P*Math.pow(1+r,n);document.getElementById('res-ci').innerHTML=`<div class="res-num">₹${fmt(Math.round(A))}</div><div class="res-lbl">Maturity Amount</div><div class="res-sub">Principal: ₹${fmt(P)}<br>Interest Earned: ₹${fmt(Math.round(A-P))}<br>Growth: ${fmt((A/P-1)*100)}%</div>`;}},
+  {id:'si',ico:'fa-percent',clr:'qt-blue',title:'Simple Interest',desc:'Calculate simple interest on any amount',
+   fields:[{id:'siP',lbl:'Principal (₹)',ph:'e.g. 50000'},{id:'siR',lbl:'Annual Rate (%)',ph:'e.g. 7'},{id:'siT',lbl:'Time (years)',ph:'e.g. 3'}],
+   calc:()=>{const P=parseFloat(document.getElementById('siP').value)||0,R=parseFloat(document.getElementById('siR').value)||0,T=parseFloat(document.getElementById('siT').value)||0;const SI=P*R*T/100;document.getElementById('res-si').innerHTML=`<div class="res-num">₹${fmt(SI)}</div><div class="res-lbl">Simple Interest</div><div class="res-sub">Principal: ₹${fmt(P)}<br>Total Amount: ₹${fmt(P+SI)}</div>`;}},
+  {id:'conv',ico:'fa-arrows-rotate',clr:'qt-teal',title:'Unit & Currency Converter',desc:'Convert length, weight, temperature, and currency',
+   isConv:true},
+  {id:'rng',ico:'fa-dice',clr:'qt-pu',title:'Random Number Generator',desc:'Generate random numbers in any range',
+   fields:[{id:'rnA',lbl:'Minimum',ph:'e.g. 1'},{id:'rnB',lbl:'Maximum',ph:'e.g. 100'}],
+   calc:()=>{const a=parseInt(document.getElementById('rnA').value)||1,b=parseInt(document.getElementById('rnB').value)||100;const r=Math.floor(Math.random()*(b-a+1))+a;document.getElementById('res-rng').innerHTML=`<div class="res-num">${r}</div><div class="res-lbl">Random Number</div><div class="res-sub">Range: ${a} to ${b}</div>`;}},
+];
+let toolsRendered=false;
+function renderTools(){
+  if(toolsRendered)return;toolsRendered=true;
+  const c=document.getElementById('toolsContainer');if(!c)return;
+  c.innerHTML=toolDefs.map(t=>{
+    if(t.isConv)return`<div id="tool-${t.id}" class="tool-widget rv"><div class="tw-head"><div class="tw-title" style="color:var(--t)"><i class="fa-solid ${t.ico}"></i>${t.title}</div></div><div class="tw-body"><p style="font-size:13px;color:var(--tx2);margin-bottom:14px;">${t.desc}</p>
+      <div class="ctabs" style="max-width:400px;">${['fx','len','wt','tmp'].map((m,i)=>['💱 Currency','📏 Length','⚖️ Weight','🌡️ Temp'][i]).map((lbl,i)=>`<div class="ctab${i===0?' on':''}" onclick="setConv2('${['fx','len','wt','tmp'][i]}',this)">${lbl}</div>`).join('')}</div>
+      <div id="cvF2" style="max-width:400px;"></div><div class="cres" id="cvO2" style="max-width:400px;">—</div><div class="clbl2" id="cvL2"></div></div></div>`;
+    const fields=t.fields.map(f=>{
+      if(f.type==='select')return`<div class="tw-field"><label>${f.lbl}</label><select id="${f.id}">${f.opts.map(o=>`<option>${o}</option>`).join('')}</select></div>`;
+      if(f.type==='date')return`<div class="tw-field"><label>${f.lbl}</label><input type="date" id="${f.id}" value="${new Date(Date.now()-20*365.25*24*3600000).toISOString().slice(0,10)}"></div>`;
+      return`<div class="tw-field"><label>${f.lbl}</label><input type="number" id="${f.id}" placeholder="${f.ph}"></div>`;
+    }).join('');
+    return`<div id="tool-${t.id}" class="tool-widget rv"><div class="tw-head"><div class="tw-title"><i class="fa-solid ${t.ico}"></i>${t.title}</div><button class="calc-btn" onclick="doTool('${t.id}')">Calculate</button></div><div class="tw-body"><p style="font-size:13px;color:var(--tx2);margin-bottom:14px;">${t.desc}</p><div class="tw-grid">${fields}</div><div class="tw-result" id="res-${t.id}"><div class="res-num">—</div><div class="res-lbl">Enter values and click Calculate</div></div></div></div>`;
+  }).join('<div class="ad ad-in rv" style="max-width:700px;">Advertisement — Between Tools</div>');
+  renderCV2();setTimeout(doReveal,200);
+}
+function doTool(id){const t=toolDefs.find(x=>x.id===id);if(t&&t.calc)t.calc();}
+
+/* Converter 2 (Tools page) */
+let cvM2='fx';
+function setConv2(m,el){cvM2=m;el.closest('.tool-widget').querySelectorAll('.ctab').forEach(t=>t.classList.remove('on'));el.classList.add('on');renderCV2();}
+function renderCV2(){
+  const c=cvCfg[cvM2],opts=c.u.map(u=>`<option>${u}</option>`).join('');
+  const el=document.getElementById('cvF2');if(!el)return;
+  el.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:400px;">
+  <div class="tw-field"><label>Value</label><input type="number" id="cv3" value="1" oninput="doCV2()"></div>
+  <div class="tw-field"><label>From</label><select id="cf3" onchange="doCV2()">${opts}</select></div>
+  <div class="tw-field"><label>To</label><select id="ct3" onchange="doCV2()">${opts}</select></div></div>`;
+  document.getElementById('ct3').value=c.u[1];
+  document.getElementById('cvL2').textContent=c.lbl;doCV2();
+}
+function doCV2(){
+  try{
+    const v=parseFloat(document.getElementById('cv3').value)||0;
+    const f=document.getElementById('cf3').value,t=document.getElementById('ct3').value;
+    const c=cvCfg[cvM2];let res;
+    if(cvM2==='tmp'){
+      if(f==='°C'&&t==='°F')res=v*9/5+32;else if(f==='°F'&&t==='°C')res=(v-32)*5/9;
+      else if(f==='°C'&&t==='K')res=v+273.15;else if(f==='K'&&t==='°C')res=v-273.15;
+      else if(f==='°F'&&t==='K')res=(v-32)*5/9+273.15;else if(f==='K'&&t==='°F')res=(v-273.15)*9/5+32;
+      else res=v;
+    }else res=v/c.r[f]*c.r[t];
+    document.getElementById('cvO2').textContent=fmt(res)+' '+t;
+  }catch(e){}
+}
+
+/* ═══════════════════════════════════════════
+   BLOG DATA
+═══════════════════════════════════════════ */
+const blogD=[
+  {ico:'📐',tag:'Tutorial',t:'How to Use Scientific Mode Like a Pro',m:'5 min · Math',b:`<h2>Scientific Mode Guide</h2><p>Click the <strong>🔬</strong> button to unlock 15 advanced functions. Here's what each does:</p><h3>Trigonometry: sin, cos, tan</h3><p>Works in degrees. sin(30)=0.5, cos(60)=0.5, tan(45)=1. Essential for physics and engineering.</p><h3>Logarithms</h3><p><strong>log</strong> = base-10 logarithm (log(100)=2). <strong>ln</strong> = natural logarithm (ln(e)=1). Used in chemistry, finance, and signal processing.</p><h3>Power (xʸ)</h3><p>Enter base → tap xʸ → enter exponent → tap =. Example: 2 → xʸ → 10 → = → 1024.</p><h3>Factorial (n!)</h3><p>Enter a number → tap n!. 5!=120. 10!=3628800. Used in probability and combinations.</p><h3>Bracket Calculator</h3><p>Use ( and ) buttons to create complex expressions. SuvoCalc auto-closes unclosed brackets.</p>`},
+  {ico:'💰',tag:'Finance',t:'How to Calculate EMI for Any Loan',m:'4 min · Finance',b:`<h2>EMI Calculator Guide</h2><p>EMI (Equated Monthly Instalment) is your monthly loan payment. The formula is: <strong>EMI = P × r × (1+r)ⁿ / ((1+r)ⁿ - 1)</strong></p><h3>How to Use the EMI Calculator</h3><p>1. Enter the Loan Amount (Principal)<br>2. Enter the Annual Interest Rate<br>3. Enter the Tenure in months<br>4. Click Calculate</p><h3>Example</h3><p>₹5,00,000 loan at 8.5% for 5 years (60 months):<br>Monthly EMI ≈ ₹10,245<br>Total Payment ≈ ₹6,14,700<br>Total Interest ≈ ₹1,14,700</p><h3>Tips</h3><p>Shorter tenure = higher EMI but less total interest. Pre-payment reduces outstanding principal significantly.</p>`},
+  {ico:'🏥',tag:'Health',t:'Understanding BMI: What Your Number Means',m:'3 min · Health',b:`<h2>BMI Calculator Guide</h2><p>BMI (Body Mass Index) = Weight(kg) ÷ Height(m)². It's a screening tool for healthy weight ranges.</p><h3>BMI Categories</h3><table><tr><th>BMI Range</th><th>Category</th></tr><tr><td>Below 18.5</td><td>Underweight</td></tr><tr><td>18.5 – 24.9</td><td>Normal weight ✅</td></tr><tr><td>25.0 – 29.9</td><td>Overweight</td></tr><tr><td>30.0 and above</td><td>Obese</td></tr></table><h3>Important Note</h3><p>BMI is a screening tool only — not a diagnosis. Athletes often have high BMI due to muscle mass. Consult a doctor for medical advice.</p>`},
+  {ico:'🧾',tag:'Tax',t:'GST Calculator: Everything You Need to Know',m:'4 min · Tax',b:`<h2>GST in India</h2><p>Goods and Services Tax (GST) has 4 main slabs in India: 5%, 12%, 18%, and 28%.</p><h3>How to Calculate GST</h3><p><strong>GST Amount = Original Price × Rate / 100</strong><br><strong>Total Price = Original + GST</strong></p><h3>Common GST Rates</h3><table><tr><th>Rate</th><th>Examples</th></tr><tr><td>5%</td><td>Essential foods, transport</td></tr><tr><td>12%</td><td>Books, processed foods</td></tr><tr><td>18%</td><td>Most goods & services</td></tr><tr><td>28%</td><td>Luxury items, cars</td></tr></table><h3>Reverse GST</h3><p>To find pre-GST price: <strong>Original = Total / (1 + Rate/100)</strong></p>`},
+  {ico:'🎤',tag:'Feature',t:'Voice Calculator: The Future of Math',m:'3 min · Tech',b:`<h2>How Voice Input Works</h2><p>SuvoCalc's voice input uses your browser's built-in <strong>Web Speech API</strong> — no data sent to external servers.</p><h3>How to Use</h3><p>1. Click the 🎤 microphone button<br>2. Wait for "Listening..."<br>3. Speak clearly: <strong>"five plus three"</strong><br>4. Result appears instantly!</p><h3>Supported Phrases</h3><p>"plus", "minus", "times", "divided by", "multiply", "subtract", "equals", "point" (decimal)</p><h3>Best Results</h3><p>Use Google Chrome. Speak in a quiet environment at normal pace. Works in English and Indian English.</p>`},
+  {ico:'📱',tag:'PWA',t:'Install SuvoCalc as a Phone App — Free!',m:'2 min · Mobile',b:`<h2>What is a PWA?</h2><p>PWA (Progressive Web App) lets you install SuvoCalc like a native app — with offline support and instant loading.</p><h3>Android (Chrome)</h3><p>1. Open in Chrome<br>2. Tap menu (⋮)<br>3. Tap "Add to Home Screen"<br>4. Tap Add ✓</p><h3>iPhone (Safari)</h3><p>1. Open in Safari<br>2. Tap Share button (□↑)<br>3. Tap "Add to Home Screen"<br>4. Tap Add ✓</p><h3>Benefits</h3><p>✅ Works offline · ✅ Launches in 1 second · ✅ No app store · ✅ Saves storage · ✅ Always up to date</p>`},
+];
+(()=>{
+  const g=document.getElementById('blogGrid');if(!g)return;
+  g.innerHTML=blogD.map((b,i)=>`<article class="bcard" onclick="openBlog(${i})" aria-label="Read: ${b.t}"><div class="bimg">${b.ico}</div><div class="bbody"><div class="btag">${b.tag}</div><h2 class="bh">${b.t}</h2><div class="bm">${b.m}</div></div></article>`).join('');
+})();
+function openBlog(i){
+  const b=blogD[i];
+  openModal(b.t,b.b,`<button class="ssb" onclick="shareWA()"><i class="fa-brands fa-whatsapp"></i> Share</button><button class="ssb" onclick="copyResult()"><i class="fa-solid fa-copy"></i> Copy Result</button>`);
+}
+
+/* ═══════════════════════════════════════════
+   FAQ
+═══════════════════════════════════════════ */
+const faqD=[
+  {q:'Is SuvoCalc completely free?',a:'Yes! All 20+ tools are 100% free, forever. No sign-up, no payment, no hidden fees. Just open and calculate.'},
+  {q:'Can I use SuvoCalc offline?',a:'Yes! Open SuvoCalc in Chrome and tap "Add to Home Screen" to install it as a PWA. It works fully offline with all calculator features.'},
+  {q:'How do I use voice input?',a:'Click the 🎤 microphone button and speak clearly: "five plus three", "twenty divided by four", etc. Works best in Google Chrome on Android or desktop.'},
+  {q:'Is my calculation history private?',a:'100% private. History is stored only in your browser\'s local storage — never sent to any server. Clear it anytime with "Clear All".'},
+  {q:'What is the GST calculator for?',a:'The GST calculator helps Indian users quickly calculate Goods & Services Tax for any amount at 5%, 12%, 18%, or 28% rates — showing GST amount and total price.'},
+  {q:'How do I calculate EMI?',a:'Go to Tools → EMI Calculator. Enter loan amount, annual interest rate, and tenure in months. Click Calculate to get monthly EMI, total payment, and total interest.'},
+  {q:'How accurate is the BMI calculator?',a:'Our BMI calculator uses the standard formula: Weight(kg) / Height(m)². However, BMI is a screening tool only — not a medical diagnosis. Consult a doctor for health advice.'},
+  {q:'How do I copy a result?',a:'Double-tap (or double-click) on the result display. The value is instantly copied to your clipboard. You can also use the 📋 Copy button.'},
+  {q:'What keyboard shortcuts are available?',a:'0-9 for numbers, +,-,*,/ for operators, Enter for equals, Backspace to delete, Escape to clear all, % for percentage.'},
+  {q:'Why does SuvoCalc show ads?',a:'Ads help keep SuvoCalc 100% free for everyone. All ads are clearly labeled "Advertisement" and shown only in designated areas — never inside the calculator.'},
+  {q:'How do I export my history?',a:'Click the 📄 PDF button in the Share & Export panel. Your calculation history opens in a print-ready format — save as PDF from your browser.'},
+  {q:'Can I suggest a new calculator tool?',a:'Absolutely! Use our Contact page and select "Feature Request". We actively add new tools based on user suggestions.'},
+];
+(()=>{
+  const el=document.getElementById('faqEl');if(!el)return;
+  el.innerHTML=faqD.map((f,i)=>`<div class="fi" id="fq${i}"><div class="fq" onclick="tgF(${i})" role="button" aria-expanded="false"><span>${f.q}</span><span class="farr">›</span></div><div class="fa" id="fa${i}">${f.a}</div></div>`).join('');
+})();
+function tgF(i){const el=document.getElementById('fq'+i);const o=el.classList.toggle('open');el.querySelector('.fq').setAttribute('aria-expanded',String(o));}
+
+/* ═══════════════════════════════════════════
+   CONTACT FORM
+═══════════════════════════════════════════ */
+let cA=0,cB=0;
+(()=>{cA=Math.floor(Math.random()*8+2);cB=Math.floor(Math.random()*8+2);const q=document.getElementById('capQ');if(q)q.textContent=`Security: What is ${cA} + ${cB}?`;})();
+function submitForm(){
+  const n=document.getElementById('cf-n')?.value.trim();
+  const e=document.getElementById('cf-e')?.value.trim();
+  const s=document.getElementById('cf-s')?.value;
+  const m=document.getElementById('cf-m')?.value.trim();
+  const c=parseInt(document.getElementById('cf-c')?.value)||0;
+  if(!n||n.length<2){toast('⚠️ Enter your name');return;}
+  if(!e||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)){toast('⚠️ Enter a valid email');return;}
+  if(!s){toast('⚠️ Select a subject');return;}
+  if(!m||m.length<10){toast('⚠️ Message too short (min 10 chars)');return;}
+  if(c!==cA+cB){toast('⚠️ Wrong security answer');return;}
+  toast('✅ Message sent! Thank you, '+n+'! We\'ll reply within 2-3 days.',4000);
+  ['cf-n','cf-e','cf-m','cf-c'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const s2=document.getElementById('cf-s');if(s2)s2.value='';
+}
+function doRate(n){document.querySelectorAll('#stars span').forEach((s,i)=>s.textContent=i<n?'★':'☆');toast(['','⭐','⭐⭐','⭐⭐⭐','⭐⭐⭐⭐','🌟 Thank you for 5 stars!'][n]||'Thanks!');}
+
+/* ═══════════════════════════════════════════
+   PWA SERVICE WORKER
+═══════════════════════════════════════════ */
+if('serviceWorker' in navigator){
+  const sw=`const C='sc-v3';const F=['${location.href}'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k))))));
+self.addEventListener('fetch',e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request).catch(()=>caches.match('${location.href}')))));`;
+  try{const blob=new Blob([sw],{type:'application/javascript'});navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});}catch(e){}
+}
+
+/* Init */
+setTimeout(doReveal,500);
+adjustFontSize();
+</script>
+</body>
+</html>
